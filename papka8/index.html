@@ -1,0 +1,4843 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BRICKLAND — Rasmiy LEGO konstruktorlari, kreativ to'plamlar va rivojlantiruvchi bolalar o'yinchoqlari internet-do'koni." />
+  <title>BRICKLAND — LEGO & Toys Premium Store</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & LEGO BRAND VARIABLES
+       ========================================================================== */
+    :root {
+      --lego-yellow: #FFD500;
+      --lego-yellow-hover: #f0c800;
+      --lego-red: #E3000B;
+      --lego-red-hover: #c8000a;
+      --lego-blue: #0055BF;
+      --lego-blue-hover: #004499;
+      --lego-green: #00852B;
+      --lego-black: #111827;
+
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --text-main: #111827;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(17, 24, 39, 0.08);
+      --shadow-lg: 0 20px 40px -10px rgba(17, 24, 39, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B0F19;
+      --bg-surface: #131926;
+      --bg-subtle: #1E2638;
+      --bg-header: rgba(19, 25, 38, 0.94);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-light: #94A3B8;
+      --border-color: #263147;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+
+    /* ==========================================================================
+       2. BUTTONS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+
+    .btn-sm {
+      padding: 7px 15px;
+      font-size: 13px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--lego-red);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(227, 0, 11, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--lego-red-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--lego-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 85, 191, 0.28);
+    }
+    .btn-secondary:hover {
+      background: var(--lego-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-yellow {
+      background: var(--lego-yellow);
+      color: #111827;
+      box-shadow: 0 6px 18px rgba(255, 213, 0, 0.35);
+    }
+    .btn-yellow:hover {
+      background: var(--lego-yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: #111827;
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background: #1f2937;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      border-color: var(--lego-blue);
+      color: var(--lego-blue);
+      background: rgba(0, 85, 191, 0.06);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--lego-yellow);
+      color: #111827;
+    }
+    .badge-pill.red {
+      background: var(--lego-red);
+      color: #ffffff;
+    }
+    .badge-pill.blue {
+      background: var(--lego-blue);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       3. PAGE LOADER & TOP UTILITY BAR
+       ========================================================================== */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lego-loader {
+      display: flex;
+      gap: 8px;
+    }
+    .lego-loader .brick {
+      width: 38px;
+      height: 22px;
+      border-radius: 4px;
+      position: relative;
+      animation: brickBounce 0.7s infinite alternate ease-in-out;
+    }
+    .lego-loader .brick.red { background: var(--lego-red); }
+    .lego-loader .brick.yellow { background: var(--lego-yellow); animation-delay: 0.15s; }
+    .lego-loader .brick.blue { background: var(--lego-blue); animation-delay: 0.3s; }
+    .lego-loader .brick span {
+      position: absolute;
+      top: -5px;
+      width: 10px;
+      height: 5px;
+      background: inherit;
+      border-radius: 2px 2px 0 0;
+    }
+    .lego-loader .brick span:first-child { left: 6px; }
+    .lego-loader .brick span:last-child { right: 6px; }
+
+    @keyframes brickBounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    .top-utility-bar {
+      background: #111827;
+      color: #F8FAFC;
+      font-size: 12px;
+      padding: 7px 0;
+      border-bottom: 2px solid var(--lego-yellow);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .promo-ticker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mini-countdown {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: var(--lego-yellow);
+      font-variant-numeric: tabular-nums;
+    }
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .utility-select, .utility-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .utility-select option {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hamburger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Brickland Custom Stud Logo */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lego-stud-logo {
+      width: 38px;
+      height: 38px;
+      background: var(--lego-red);
+      border-radius: 9px;
+      border: 2px solid #111827;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 6px;
+      box-shadow: 0 3px 0 #111827;
+      transition: transform 0.2s ease;
+    }
+    .brand-logo:hover .lego-stud-logo {
+      transform: rotate(-6deg) scale(1.05);
+    }
+    .lego-stud-logo span {
+      background: var(--lego-yellow);
+      border-radius: 50%;
+      border: 1.5px solid #111827;
+    }
+    .logo-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+    .logo-text b {
+      color: var(--lego-red);
+      background: var(--lego-yellow);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--lego-yellow);
+      color: #111827;
+    }
+    .nav-link.sale-link {
+      color: var(--lego-red);
+    }
+    .nav-link.sale-link:hover {
+      background: var(--lego-red);
+      color: #ffffff;
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 8px;
+      display: none;
+      z-index: 120;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      display: block;
+      animation: fadeDown 0.2s ease;
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .dropdown-item:hover {
+      background: var(--bg-subtle);
+      color: var(--lego-blue);
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .action-icon-btn:hover {
+      border-color: var(--lego-blue);
+      color: var(--lego-blue);
+      transform: translateY(-2px);
+    }
+    .action-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-surface);
+    }
+    .action-badge.yellow { background: var(--lego-yellow); color: #111827; }
+    .action-badge.red { background: var(--lego-red); color: #ffffff; }
+    .action-badge.blue { background: var(--lego-blue); color: #ffffff; }
+
+    /* Live Search Bar */
+    .live-search-bar {
+      display: none;
+      padding: 12px 0 16px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+    .live-search-bar.open {
+      display: block;
+      animation: fadeDown 0.2s ease;
+    }
+    .search-bar-inner {
+      position: relative;
+    }
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--lego-blue);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+    .search-input-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+    }
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .search-suggestions-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 150;
+      display: none;
+    }
+    .search-suggestions-dropdown.open {
+      display: block;
+    }
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .suggestion-item:hover {
+      background: var(--bg-subtle);
+    }
+    .suggestion-item img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-bar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 0;
+      font-size: 13px;
+    }
+    #breadcrumbNav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+    }
+    #breadcrumbNav button {
+      background: none;
+      border: none;
+      color: var(--lego-blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. VIEWS & HOME PAGE SECTIONS
+       ========================================================================== */
+    .page-view {
+      display: none;
+      padding-bottom: 60px;
+    }
+    .page-view.active {
+      display: block;
+      animation: viewFade 0.3s ease;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(135deg, #FFD500 0%, #FFE45E 48%, #FFF7CC 100%);
+      color: #111827;
+      padding: 56px 0 64px;
+      overflow: hidden;
+      border-bottom: 4px solid #111827;
+    }
+    [data-theme="dark"] .hero-section {
+      background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 55%, #1E293B 100%);
+      color: #F8FAFC;
+      border-bottom-color: var(--lego-yellow);
+    }
+
+    .floating-bricks .f-brick {
+      position: absolute;
+      border-radius: 8px;
+      opacity: 0.22;
+      pointer-events: none;
+      animation: floatBrick 6s infinite ease-in-out;
+    }
+    .f-brick.b1 { width: 64px; height: 36px; background: var(--lego-red); top: 12%; left: 4%; }
+    .f-brick.b2 { width: 48px; height: 48px; background: var(--lego-blue); bottom: 14%; left: 45%; animation-delay: 1.5s; }
+    .f-brick.b3 { width: 72px; height: 34px; background: var(--lego-green); top: 18%; right: 6%; animation-delay: 2.5s; }
+    .f-brick.b4 { width: 42px; height: 42px; background: var(--lego-yellow); bottom: 12%; right: 12%; animation-delay: 3.5s; }
+
+    @keyframes floatBrick {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(12deg); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      color: var(--lego-yellow);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(2.3rem, 4.6vw, 4rem);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      max-width: 560px;
+      opacity: 0.9;
+      margin-bottom: 28px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .hero-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(17, 24, 39, 0.15);
+    }
+    [data-theme="dark"] .hero-stats-row {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+    .h-stat strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      color: var(--lego-red);
+    }
+    [data-theme="dark"] .h-stat strong {
+      color: var(--lego-yellow);
+    }
+    .h-stat span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .hero-card-showcase {
+      position: relative;
+      background: var(--bg-surface);
+      border: 3px solid #111827;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: 0 12px 0 #111827, var(--shadow-lg);
+    }
+    .hero-card-showcase img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .showcase-badge {
+      position: absolute;
+      top: 26px;
+      left: 26px;
+      background: var(--lego-red);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .showcase-floating-tag {
+      position: absolute;
+      bottom: -16px;
+      right: 20px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 2px solid #111827;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .showcase-floating-tag .tag-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--lego-yellow);
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .showcase-floating-tag small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADERS */
+    .section-block {
+      margin-top: 64px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-head.center {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--lego-blue);
+      background: rgba(0, 85, 191, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+    }
+
+    /* CATEGORIES GRID (8 items) */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .category-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--lego-yellow);
+      box-shadow: var(--shadow-md);
+    }
+    .category-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .category-card h3 {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .category-card span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. PRODUCT CARDS & GRIDS
+       ========================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 85, 191, 0.4);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .p-card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .p-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .p-card-media img {
+      transform: scale(1.06);
+    }
+
+    .p-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 2;
+    }
+    .p-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .p-badge.sale { background: var(--lego-red); color: #ffffff; }
+    .p-badge.new { background: var(--lego-blue); color: #ffffff; }
+    .p-badge.best { background: var(--lego-yellow); color: #111827; }
+    .p-badge.out { background: #475569; color: #ffffff; }
+
+    .p-quick-actions {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 2;
+    }
+    .p-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: #111827;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      transition: var(--transition);
+    }
+    .p-icon-btn:hover {
+      background: var(--lego-yellow);
+      transform: scale(1.1);
+    }
+    .p-icon-btn.active-wish {
+      background: var(--lego-red);
+      color: #ffffff;
+      border-color: var(--lego-red);
+    }
+    .p-icon-btn.active-comp {
+      background: var(--lego-blue);
+      color: #ffffff;
+      border-color: var(--lego-blue);
+    }
+
+    .p-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .p-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    .p-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .p-title:hover {
+      color: var(--lego-blue);
+    }
+    .p-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F59E0B;
+      margin-bottom: 12px;
+    }
+    .p-rating span {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+    .p-price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .p-price-now {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .p-price-old {
+      font-size: 13px;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .p-add-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--lego-yellow);
+      color: #111827;
+      font-weight: 800;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+    .p-add-btn:hover:not(:disabled) {
+      background: var(--lego-red);
+      color: #ffffff;
+    }
+    .p-add-btn:disabled {
+      background: var(--bg-subtle);
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       7. SPECIAL OFFERS, COLLECTIONS, WHY US, REVIEWS, BLOG, INSTA, NEWSLETTER
+       ========================================================================== */
+    .special-offers-band {
+      background: var(--bg-subtle);
+      padding: 56px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .offer-banner-box {
+      background: linear-gradient(120deg, #0055BF 0%, #003580 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+    .offer-text h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      margin: 10px 0 8px;
+    }
+    .countdown-boxes {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .cd-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 64px;
+    }
+    .cd-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--lego-yellow);
+    }
+    .cd-box span {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    /* Collections Showcase */
+    .collections-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .collection-banner-card {
+      position: relative;
+      height: 250px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+    .collection-banner-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .collection-banner-card:hover img {
+      transform: scale(1.07);
+    }
+    .collection-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 24, 39, 0.9) 10%, rgba(17, 24, 39, 0.15) 100%);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #ffffff;
+    }
+
+    /* Why Choose Us */
+    .features-5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .f-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .f-icon.yellow { background: rgba(255, 213, 0, 0.25); color: #b48a00; }
+    .f-icon.blue { background: rgba(0, 85, 191, 0.14); color: var(--lego-blue); }
+    .f-icon.red { background: rgba(227, 0, 11, 0.14); color: var(--lego-red); }
+    .f-icon.green { background: rgba(0, 133, 43, 0.14); color: var(--lego-green); }
+    .f-icon.dark { background: rgba(17, 24, 39, 0.12); color: var(--text-main); }
+    .feature-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Reviews, Blog, Insta, Newsletter */
+    .reviews-grid, .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .review-card, .blog-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .review-header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .blog-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .blog-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .blog-body {
+      padding: 20px;
+    }
+    .blog-body h3 {
+      font-size: 17px;
+      margin: 8px 0;
+    }
+    .blog-body p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+    .insta-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .insta-item:hover img {
+      transform: scale(1.08);
+    }
+    .insta-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(227, 0, 11, 0.72);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .insta-item:hover .insta-hover {
+      opacity: 1;
+    }
+
+    .newsletter-banner {
+      background: linear-gradient(135deg, var(--lego-yellow) 0%, #FFE14D 100%);
+      color: #111827;
+      border: 3px solid #111827;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 0 #111827;
+    }
+    .nl-form {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      max-width: 460px;
+      min-width: 260px;
+    }
+    .nl-form input {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 2px solid #111827;
+      background: #ffffff;
+      color: #111827;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       8. SHOP PAGE, FILTERS, PRODUCT DETAILS, CART, CHECKOUT, ACCOUNT, ETC.
+       ========================================================================== */
+    .shop-page-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      padding-top: 28px;
+    }
+    .shop-sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 92px;
+    }
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: var(--lego-red);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .filter-group {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .filter-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .filter-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .custom-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .custom-checkbox input {
+      accent-color: var(--lego-blue);
+      width: 16px;
+      height: 16px;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--lego-red);
+      cursor: pointer;
+    }
+    .chip-select-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .age-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .age-chip.active {
+      background: var(--lego-blue);
+      color: #ffffff;
+      border-color: var(--lego-blue);
+    }
+
+    .shop-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .shop-results-count {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .mobile-filter-btn {
+      display: none;
+    }
+    .shop-sort-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .shop-sort-box .form-select {
+      width: auto;
+    }
+    .shop-main-area .products-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .empty-state-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .empty-state-box i {
+      font-size: 48px;
+      color: var(--lego-yellow);
+      margin-bottom: 14px;
+    }
+    .empty-state-box p {
+      color: var(--text-muted);
+      margin: 8px auto 20px;
+      max-width: 440px;
+    }
+
+    /* PRODUCT DETAILS PAGE */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-top: 28px;
+    }
+    .pd-gallery {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .pd-main-img {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 14px;
+    }
+    .pd-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pd-thumbs {
+      display: flex;
+      gap: 10px;
+    }
+    .pd-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .pd-thumb.active {
+      border-color: var(--lego-red);
+    }
+    .pd-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pd-specs-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .spec-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .spec-pill strong {
+      display: block;
+      font-size: 15px;
+    }
+    .spec-pill span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .qty-control button {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-control span {
+      padding: 0 16px;
+      font-weight: 800;
+    }
+
+    .pd-tabs-box {
+      margin-top: 44px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .pd-tab-headers {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .pd-tab-btn {
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pd-tab-btn.active {
+      background: var(--lego-blue);
+      color: #ffffff;
+    }
+
+    /* PAGE TITLE BAR & CART / CHECKOUT / ACCOUNT */
+    .page-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 0 20px;
+      flex-wrap: wrap;
+    }
+    .cart-layout-grid, .checkout-grid, .contact-layout-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+    }
+    .cart-items-panel, .cart-summary-panel, .checkout-form-card, .checkout-summary-card, .contact-info-panel, .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .cart-item-left img {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 14.5px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* Forms */
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-field {
+      margin-bottom: 14px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--lego-blue);
+    }
+    .payment-methods-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .payment-option:has(input:checked) {
+      border-color: var(--lego-blue);
+      background: rgba(0, 85, 191, 0.06);
+    }
+    .pay-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pay-card i {
+      font-size: 20px;
+      color: var(--lego-blue);
+    }
+    .pay-card small {
+      display: block;
+      color: var(--text-muted);
+    }
+
+    .order-success-card {
+      max-width: 620px;
+      margin: 40px auto 0;
+      background: var(--bg-surface);
+      border: 2px solid var(--lego-green);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Compare Table */
+    .compare-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      font-size: 14px;
+    }
+    .compare-table th {
+      background: var(--bg-subtle);
+      width: 180px;
+      font-weight: 800;
+    }
+
+    /* About, Contact, FAQ, 404 */
+    .about-hero-banner {
+      background: linear-gradient(135deg, var(--lego-blue) 0%, #003580 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      margin-top: 28px;
+      text-align: center;
+    }
+    .about-hero-banner h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin: 12px 0;
+    }
+    .about-hero-banner p {
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+    .about-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .info-box-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .team-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 18px;
+    }
+    .team-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+    .team-card span {
+      font-size: 13px;
+      color: var(--lego-blue);
+      font-weight: 700;
+    }
+
+    .c-info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .c-info-item i {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 85, 191, 0.12);
+      color: var(--lego-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c-info-item span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .map-placeholder-box {
+      margin-top: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      height: 190px;
+    }
+    .map-placeholder-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .faq-container {
+      max-width: 820px;
+      padding-top: 28px;
+    }
+    .accordion-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .accordion-header {
+      width: 100%;
+      padding: 18px 20px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 20px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .accordion-item.open .accordion-body {
+      max-height: 240px;
+      padding: 0 20px 18px;
+    }
+    .accordion-item.open .accordion-header i {
+      transform: rotate(180deg);
+    }
+
+    .not-found-box {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .nf-code {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .yellow-brick {
+      display: inline-block;
+      background: var(--lego-yellow);
+      color: #111827;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: 4px solid #111827;
+      margin: 0 6px;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .main-footer {
+      background: #111827;
+      color: #E2E8F0;
+      padding-top: 60px;
+      border-top: 4px solid var(--lego-yellow);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr;
+      gap: 32px;
+      padding-bottom: 44px;
+    }
+    .footer-col .logo-text {
+      color: #ffffff;
+    }
+    .footer-col p {
+      font-size: 13.5px;
+      color: #94A3B8;
+      margin-top: 14px;
+    }
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #CBD5E1;
+    }
+    .footer-col ul a:hover {
+      color: var(--lego-yellow);
+    }
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .social-links a:hover {
+      background: var(--lego-yellow);
+      color: #111827;
+    }
+    .footer-nl-form {
+      display: flex;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .footer-nl-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      color: #ffffff;
+      outline: none;
+      font-size: 13px;
+    }
+    .footer-nl-form button {
+      background: var(--lego-yellow);
+      color: #111827;
+      border: none;
+      border-radius: 9px;
+      padding: 0 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .payment-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .payment-badges span {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 0;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .legal-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       10. DRAWERS, MODALS, TOASTS & MOBILE NAV
+       ========================================================================== */
+    .mobile-drawer-backdrop, .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+    }
+    .mobile-drawer-backdrop.open, .drawer-backdrop.open {
+      display: block;
+    }
+    .mobile-drawer, .cart-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 320px;
+      max-width: 88vw;
+      background: var(--bg-surface);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s ease;
+    }
+    .mobile-drawer {
+      left: 0;
+      transform: translateX(-100%);
+    }
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .cart-drawer {
+      right: 0;
+      width: 390px;
+      transform: translateX(100%);
+    }
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .close-drawer-btn {
+      background: var(--bg-subtle);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .drawer-links {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer-links a {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-links a:hover {
+      background: var(--lego-yellow);
+      color: #111827;
+    }
+
+    .cart-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+    .cart-drawer-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-dialog {
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: viewFade 0.25s ease;
+    }
+    .promo-dialog {
+      max-width: 460px;
+      text-align: center;
+      border: 3px solid #111827;
+    }
+    .promo-popup-inner h2 {
+      font-size: 26px;
+      margin: 12px 0 8px;
+    }
+    .promo-code-copy {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 10px;
+      border-radius: 14px;
+    }
+    .promo-code-copy code {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--lego-red);
+      letter-spacing: 0.08em;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      z-index: 95;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .mobile-bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mobile-bottom-nav button.active {
+      color: var(--lego-red);
+    }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      max-width: 540px;
+      background: #111827;
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 2px solid var(--lego-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 250;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--lego-blue);
+      color: #ffffff;
+      border: none;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+    .scroll-top-btn.visible {
+      display: flex;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: #111827;
+      color: #ffffff;
+      border-left: 4px solid var(--lego-yellow);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: viewFade 0.25s ease;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .main-nav { display: none; }
+      .hamburger-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .features-5-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .pd-grid, .cart-layout-grid, .checkout-grid, .contact-layout-grid, .about-mission-grid {
+        grid-template-columns: 1fr;
+      }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .collections-showcase-grid, .reviews-grid, .blog-grid, .team-grid { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .shop-page-layout { grid-template-columns: 1fr; }
+      .shop-sidebar { display: none; position: static; }
+      .shop-sidebar.open { display: block; margin-bottom: 20px; }
+      .mobile-filter-btn { display: inline-flex; }
+      .shop-main-area .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding-bottom: 64px; }
+      .mobile-bottom-nav { display: flex; }
+      .scroll-top-btn { bottom: 78px; right: 16px; }
+      .cookie-banner { bottom: 76px; flex-direction: column; text-align: center; }
+      .categories-grid, .products-grid, .shop-main-area .products-grid { grid-template-columns: 1fr; }
+      .features-5-grid { grid-template-columns: 1fr; }
+      .pd-specs-pills { grid-template-columns: repeat(2, 1fr); }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-card-showcase img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="lego-loader">
+      <div class="brick red"><span></span><span></span></div>
+      <div class="brick yellow"><span></span><span></span></div>
+      <div class="brick blue"><span></span><span></span></div>
+    </div>
+    <p style="font-weight:700;">BRICKLAND yuklanmoqda...</p>
+  </div>
+
+  <!-- TOP ANNOUNCEMENT & CONTROLS BAR -->
+  <div class="top-utility-bar">
+    <div class="container utility-inner">
+      <div class="promo-ticker">
+        <span class="badge-pill">AKSIYA</span>
+        <span data-i18n="top_promo">500 000 so‘mdan yuqori buyurtmalarga BEPUL yetkazib berish!</span>
+        <div class="mini-countdown" id="topCountdown" title="Chegirma tugashiga qoldi">
+          <span id="cdHours">14</span>:<span id="cdMins">38</span>:<span id="cdSecs">45</span>
+        </div>
+      </div>
+      <div class="utility-controls">
+        <select id="langSwitcher" aria-label="Tilni tanlash" class="utility-select">
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <select id="currencySwitcher" aria-label="Valyutani tanlash" class="utility-select">
+          <option value="UZS">UZS (so‘m)</option>
+          <option value="USD">USD ($)</option>
+          <option value="RUB">RUB (₽)</option>
+        </select>
+        <button id="themeToggleBtn" class="utility-btn" aria-label="Tungi/Kunduzgi rejim" title="Mavzuni o‘zgartirish">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="main-header" id="mainHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="hamburger-btn" id="mobileMenuOpenBtn" aria-label="Menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="#home" class="brand-logo" data-route="home">
+          <div class="lego-stud-logo">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="logo-text">BRICK<b>LAND</b></div>
+        </a>
+      </div>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="#home" class="nav-link active" data-route="home" data-i18n="nav_home">Home</a>
+        <a href="#shop" class="nav-link" data-route="shop" data-i18n="nav_shop">Shop</a>
+        <a href="#shop?brand=LEGO" class="nav-link" data-route="shop" data-filter-brand="LEGO">LEGO Sets</a>
+        <a href="#shop?category=Educational Toys" class="nav-link" data-route="shop" data-filter-cat="Educational Toys">Toys</a>
+        <div class="nav-dropdown">
+          <button class="nav-link dropdown-trigger">Categories <i class="fa-solid fa-chevron-down"></i></button>
+          <div class="dropdown-menu" id="headerCategoriesDropdown"></div>
+        </div>
+        <a href="#shop?tag=new" class="nav-link" data-route="shop" data-filter-tag="new">New Arrivals</a>
+        <a href="#shop?tag=bestseller" class="nav-link" data-route="shop" data-filter-tag="bestseller">Best Sellers</a>
+        <a href="#shop?tag=sale" class="nav-link sale-link" data-route="shop" data-filter-tag="sale">Sale %</a>
+        <a href="#about" class="nav-link" data-route="about">About Us</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+
+      <!-- HEADER ACTION ICONS -->
+      <div class="header-actions">
+        <button class="action-icon-btn" id="headerSearchToggle" aria-label="Qidiruv" title="Qidirish">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="action-icon-btn" data-route="compare" aria-label="Solishtirish" title="Mahsulotlarni solishtirish">
+          <i class="fa-solid fa-code-compare"></i>
+          <span class="action-badge blue" id="compareBadge">0</span>
+        </button>
+        <button class="action-icon-btn" data-route="account" aria-label="Shaxsiy kabinet" title="Foydalanuvchi profili">
+          <i class="fa-regular fa-user"></i>
+        </button>
+        <button class="action-icon-btn" data-route="wishlist" aria-label="Sevimlilar" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-badge red" id="wishlistBadge">0</span>
+        </button>
+        <button class="action-icon-btn cart-trigger-btn" id="headerCartBtn" aria-label="Savatcha" title="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-badge yellow" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- EXPANDABLE LIVE SEARCH BAR -->
+    <div class="live-search-bar" id="liveSearchBar">
+      <div class="container search-bar-inner">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearchInput" placeholder="LEGO Star Wars, Technic, mashinalar yoki 6+ yosh uchun o‘yinchoq qidiring..." autocomplete="off" />
+          <button id="clearGlobalSearchBtn" class="clear-btn" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER MENU -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobil menyu">
+    <div class="drawer-header">
+      <div class="logo-text">BRICK<b>LAND</b></div>
+      <button id="mobileMenuCloseBtn" class="close-drawer-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home" data-route="home"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#shop" data-route="shop"><i class="fa-solid fa-store"></i> Shop</a>
+      <a href="#shop?brand=LEGO" data-route="shop" data-filter-brand="LEGO"><i class="fa-solid fa-cubes"></i> LEGO Sets</a>
+      <a href="#shop?category=Educational Toys" data-route="shop" data-filter-cat="Educational Toys"><i class="fa-solid fa-puzzle-piece"></i> Toys</a>
+      <a href="#shop?tag=new" data-route="shop" data-filter-tag="new"><i class="fa-solid fa-sparkles"></i> New Arrivals</a>
+      <a href="#shop?tag=bestseller" data-route="shop" data-filter-tag="bestseller"><i class="fa-solid fa-fire"></i> Best Sellers</a>
+      <a href="#shop?tag=sale" data-route="shop" data-filter-tag="sale"><i class="fa-solid fa-tag"></i> Sale</a>
+      <a href="#wishlist" data-route="wishlist"><i class="fa-solid fa-heart"></i> Wishlist</a>
+      <a href="#compare" data-route="compare"><i class="fa-solid fa-code-compare"></i> Compare</a>
+      <a href="#account" data-route="account"><i class="fa-solid fa-user"></i> My Account</a>
+      <a href="#about" data-route="about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="#faq" data-route="faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+      <a href="#contact" data-route="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+    </div>
+  </aside>
+
+  <!-- BREADCRUMB BAR -->
+  <div class="breadcrumb-bar" id="breadcrumbBar" style="display:none;">
+    <div class="container">
+      <nav aria-label="Breadcrumb" id="breadcrumbNav"></nav>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN MULTI-PAGE VIEWS CONTAINER
+       ========================================================= -->
+  <main id="appMain">
+
+    <!-- 1. HOME PAGE VIEW -->
+    <section id="view-home" class="page-view active">
+      <!-- HERO SECTION -->
+      <div class="hero-section">
+        <div class="floating-bricks" aria-hidden="true">
+          <div class="f-brick b1"></div>
+          <div class="f-brick b2"></div>
+          <div class="f-brick b3"></div>
+          <div class="f-brick b4"></div>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <i class="fa-solid fa-cubes"></i> RASMIY LEGO & TOYS DO‘KONI
+            </div>
+            <h1 class="hero-title" data-i18n="hero_title">BUILD YOUR OWN WORLD</h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Bolalar va kattalar uchun original LEGO konstruktorlari, muhandislik to‘plamlari va aqlni charxlovchi rivojlantiruvchi o‘yinchoqlar olamiga xush kelibsiz!
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg" data-route="shop">
+                <span data-i18n="shop_now">Shop Now</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button class="btn btn-secondary btn-lg" data-route="shop" data-filter-brand="LEGO">
+                <i class="fa-solid fa-compass"></i> <span data-i18n="explore_col">Explore Collection</span>
+              </button>
+            </div>
+            <div class="hero-stats-row">
+              <div class="h-stat">
+                <strong class="counter-num" data-target="1250">0</strong>+
+                <span>Original to‘plamlar</span>
+              </div>
+              <div class="h-stat">
+                <strong class="counter-num" data-target="15000">0</strong>+
+                <span>Mamnun mijozlar</span>
+              </div>
+              <div class="h-stat">
+                <strong class="counter-num" data-target="100">0</strong>%
+                <span>Sertifikatlangan sifat</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-showcase">
+              <span class="showcase-badge">TOP HIT 2026</span>
+              <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="LEGO Konstruktorlar dunyosi" />
+              <div class="showcase-floating-tag">
+                <div class="tag-icon"><i class="fa-solid fa-star"></i></div>
+                <div>
+                  <strong>4.9 / 5.0 Reyting</strong>
+                  <small>2,400+ haqiqiy izohlar</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED CATEGORIES -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">KATEGORIYALAR</span>
+            <h2>Featured Categories</h2>
+          </div>
+          <button class="btn btn-outline" data-route="shop">Barcha toifalar <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="categories-grid" id="homeCategoriesGrid"></div>
+      </section>
+
+      <!-- BEST SELLERS -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">ENG XARIDORGIR</span>
+            <h2>Best Sellers</h2>
+          </div>
+          <button class="btn btn-outline" data-route="shop" data-filter-tag="bestseller">Barchasini ko‘rish</button>
+        </div>
+        <div class="products-grid" id="homeBestSellersGrid"></div>
+      </section>
+
+      <!-- SPECIAL OFFERS BANNER + GRID -->
+      <section class="section-block special-offers-band">
+        <div class="container">
+          <div class="offer-banner-box">
+            <div class="offer-text">
+              <span class="badge-pill red">CHEGIRMALAR HAFTALIGI</span>
+              <h2>Tanlangan LEGO to‘plamlariga 30% gacha chegirma!</h2>
+              <p>Cheklangan miqdordagi maxsus kolleksiyalarni ulgurib xarid qiling.</p>
+              <div class="countdown-boxes" id="mainOfferCountdown">
+                <div class="cd-box"><strong id="offerDays">02</strong><span>Kun</span></div>
+                <div class="cd-box"><strong id="offerHours">14</strong><span>Soat</span></div>
+                <div class="cd-box"><strong id="offerMins">38</strong><span>Daqiqa</span></div>
+                <div class="cd-box"><strong id="offerSecs">45</strong><span>Soniya</span></div>
+              </div>
+            </div>
+            <div class="offer-action">
+              <button class="btn btn-yellow btn-lg" data-route="shop" data-filter-tag="sale">Chegirmalarni ko‘rish</button>
+            </div>
+          </div>
+          <div class="products-grid mt-32" id="homeSpecialOffersGrid"></div>
+        </div>
+      </section>
+
+      <!-- NEW ARRIVALS -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">YANGILIKLAR</span>
+            <h2>New Arrivals</h2>
+          </div>
+          <button class="btn btn-outline" data-route="shop" data-filter-tag="new">Barcha yangilar</button>
+        </div>
+        <div class="products-grid" id="homeNewArrivalsGrid"></div>
+      </section>
+
+      <!-- POPULAR LEGO COLLECTIONS -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">KOLLEKSIYALAR</span>
+            <h2>Popular LEGO Collections</h2>
+          </div>
+        </div>
+        <div class="collections-showcase-grid" id="homeCollectionsGrid"></div>
+      </section>
+
+      <!-- RECOMMENDED FOR YOU -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">SIZ UCHUN MAXSUS</span>
+            <h2>Recommended For You</h2>
+          </div>
+          <button class="btn btn-outline" data-route="shop">Katalogga o‘tish</button>
+        </div>
+        <div class="products-grid" id="homeRecommendedGrid"></div>
+      </section>
+
+      <!-- RECENTLY VIEWED (Dynamic) -->
+      <section class="section-block container" id="homeRecentlyViewedSection" style="display:none;">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">TARIX</span>
+            <h2>Recently Viewed Products</h2>
+          </div>
+          <button class="btn btn-sm btn-outline" id="clearRecentlyViewedBtn">Tozalash</button>
+        </div>
+        <div class="products-grid" id="homeRecentlyViewedGrid"></div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="section-block why-us-section">
+        <div class="container">
+          <div class="section-head center">
+            <span class="section-tag">AFZALLIKLARIMIZ</span>
+            <h2>Why Choose BRICKLAND?</h2>
+          </div>
+          <div class="features-5-grid">
+            <div class="feature-card">
+              <div class="f-icon yellow"><i class="fa-solid fa-certificate"></i></div>
+              <h3>Original Products</h3>
+              <p>100% rasmiy LEGO va xalqaro brendlarning sertifikatlangan mahsulotlari.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon blue"><i class="fa-solid fa-truck-fast"></i></div>
+              <h3>Fast Delivery</h3>
+              <p>Toshkent bo‘ylab 24 soat ichida, viloyatlarga 2-3 kun ichida tezkor yetkazib berish.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon red"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>Secure Payment</h3>
+              <p>Uzcard, Humo, Visa/Mastercard va naqd pul orqali xavfsiz to‘lov tizimi.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon green"><i class="fa-solid fa-rotate-left"></i></div>
+              <h3>Easy Returns</h3>
+              <p>Qadoq buzilmagan holatda 14 kun ichida oson almashtirish yoki qaytarish.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon dark"><i class="fa-solid fa-headset"></i></div>
+              <h3>Customer Support</h3>
+              <p>Har kuni 09:00 dan 22:00 gacha professional maslahatchilar xizmati.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMER REVIEWS -->
+      <section class="section-block container">
+        <div class="section-head center">
+          <span class="section-tag">MIJOZLAR FIKRI</span>
+          <h2>Customer Reviews</h2>
+        </div>
+        <div class="reviews-grid" id="homeReviewsGrid"></div>
+      </section>
+
+      <!-- BLOG SECTION -->
+      <section class="section-block container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">BLOG & MASLAHATLAR</span>
+            <h2>LEGO Yangiliklari va Kreativ G‘oyalar</h2>
+          </div>
+        </div>
+        <div class="blog-grid" id="homeBlogGrid"></div>
+      </section>
+
+      <!-- INSTAGRAM GALLERY -->
+      <section class="section-block container">
+        <div class="section-head center">
+          <span class="section-tag">@BRICKLAND.UZ</span>
+          <h2>Instagram Gallery</h2>
+        </div>
+        <div class="insta-grid" id="homeInstaGrid"></div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="section-block container">
+        <div class="newsletter-banner">
+          <div class="nl-content">
+            <h2>Yangi LEGO to‘plamlari va 10% promokodga ega bo‘ling!</h2>
+            <p>Obuna bo‘ling va birinchi xaridingiz uchun <strong>BRICK10</strong> chegirma kodini qo‘lga kiriting.</p>
+          </div>
+          <form class="nl-form" id="homeNewsletterForm" novalidate>
+            <input type="email" id="homeNewsletterEmail" placeholder="Email manzilingizni kiriting..." required />
+            <button type="submit" class="btn btn-dark">Obuna bo‘lish</button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. SHOP / CATALOG PAGE VIEW -->
+    <section id="view-shop" class="page-view">
+      <div class="container shop-page-layout">
+        <!-- FILTER SIDEBAR -->
+        <aside class="shop-sidebar" id="shopFilterSidebar">
+          <div class="filter-header">
+            <h3><i class="fa-solid fa-sliders"></i> Filterlar</h3>
+            <button id="resetAllFiltersBtn" class="text-link-btn">Tozalash</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Qidiruv</label>
+            <input type="text" id="shopSearchInput" class="form-input" placeholder="Nom yoki SKU..." />
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Kategoriya</label>
+            <div id="filterCategoryList" class="checkbox-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Maksimal narx: <strong id="priceRangeValLabel">6 000 000 so‘m</strong></label>
+            <input type="range" id="filterMaxPrice" min="100000" max="6000000" step="50000" value="6000000" class="range-slider" />
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Brend</label>
+            <div id="filterBrandList" class="checkbox-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Yosh chegarasi</label>
+            <div id="filterAgeList" class="chip-select-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Minimal reyting</label>
+            <select id="filterMinRating" class="form-select">
+              <option value="0">Barcha reytinglar</option>
+              <option value="4.8">4.8 ★ va yuqori</option>
+              <option value="4.5">4.5 ★ va yuqori</option>
+              <option value="4.0">4.0 ★ va yuqori</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="filterDiscountOnly" />
+              <span>Faqat chegirmadagi mahsulotlar</span>
+            </label>
+            <label class="custom-checkbox mt-8">
+              <input type="checkbox" id="filterInStockOnly" />
+              <span>Faqat omborda mavjudlar</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- SHOP MAIN CONTENT -->
+        <div class="shop-main-area">
+          <div class="shop-toolbar">
+            <div class="shop-results-count">
+              <button class="btn btn-sm btn-outline mobile-filter-btn" id="mobileFilterToggleBtn">
+                <i class="fa-solid fa-filter"></i> Filterlar
+              </button>
+              <span id="shopResultsLabel">24 ta mahsulot topildi</span>
+            </div>
+            <div class="shop-sort-box">
+              <label for="shopSortSelect">Saralash:</label>
+              <select id="shopSortSelect" class="form-select">
+                <option value="featured">Tavsiya etilgan</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest</option>
+                <option value="bestselling">Best Selling</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" id="shopCatalogGrid"></div>
+
+          <div id="shopEmptyState" class="empty-state-box" style="display:none;">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Hech qanday mahsulot topilmadi</h3>
+            <p>Tanlangan filterlar bo‘yicha mahsulot mavjud emas. Filterlarni tozalab qayta urinib ko‘ring.</p>
+            <button class="btn btn-primary" id="emptyResetFiltersBtn">Barcha filterlarni tozalash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT DETAILS PAGE VIEW -->
+    <section id="view-product" class="page-view">
+      <div class="container" id="productDetailsContainer"></div>
+    </section>
+
+    <!-- 4. SHOPPING CART PAGE VIEW -->
+    <section id="view-cart" class="page-view">
+      <div class="container">
+        <div class="page-title-bar">
+          <h1>Shopping Cart</h1>
+          <button class="btn btn-sm btn-outline" data-route="shop"><i class="fa-solid fa-arrow-left"></i> Xaridni davom ettirish</button>
+        </div>
+        <div id="cartPageContent"></div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKOUT PAGE VIEW -->
+    <section id="view-checkout" class="page-view">
+      <div class="container">
+        <div class="page-title-bar">
+          <h1>Buyurtmani rasmiylashtirish (Checkout)</h1>
+          <button class="btn btn-sm btn-outline" data-route="cart"><i class="fa-solid fa-arrow-left"></i> Savatchaga qaytish</button>
+        </div>
+        <div class="checkout-grid">
+          <form id="checkoutForm" class="checkout-form-card" novalidate>
+            <h3>1. Qabul qiluvchi ma'lumotlari</h3>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>First Name *</label>
+                <input type="text" name="firstName" required placeholder="Ismingiz" />
+              </div>
+              <div class="form-field">
+                <label>Last Name *</label>
+                <input type="text" name="lastName" required placeholder="Familiyangiz" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" required placeholder="+998 90 123 45 67" />
+              </div>
+              <div class="form-field">
+                <label>Email *</label>
+                <input type="email" name="email" required placeholder="example@mail.uz" />
+              </div>
+            </div>
+
+            <h3 class="mt-24">2. Yetkazib berish manzili</h3>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>Country *</label>
+                <select name="country" required>
+                  <option value="Uzbekistan">O‘zbekiston</option>
+                  <option value="Kazakhstan">Qozog‘iston</option>
+                  <option value="Kyrgyzstan">Qirg‘iziston</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>City *</label>
+                <input type="text" name="city" required placeholder="Toshkent" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>Full Address *</label>
+                <input type="text" name="address" required placeholder="Tuman, ko‘cha, uy va xonadon" />
+              </div>
+              <div class="form-field">
+                <label>Postal Code</label>
+                <input type="text" name="postalCode" placeholder="100000" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Order Notes (ixtiyoriy)</label>
+              <textarea name="notes" rows="3" placeholder="Kuryer uchun qo‘shimcha izoh..."></textarea>
+            </div>
+
+            <h3 class="mt-24">3. To‘lov usuli</h3>
+            <div class="payment-methods-list">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                <div class="pay-card">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  <div>
+                    <strong>Cash on Delivery</strong>
+                    <small>Mahsulot qo‘lingizga yetib borganda naqd to‘lov</small>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Bank Card" />
+                <div class="pay-card">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <div>
+                    <strong>Bank Card (Uzcard / Humo / Visa)</strong>
+                    <small>Kuryer terminali yoki karta orqali to‘lov</small>
+                  </div>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Online Payment (Demo)" />
+                <div class="pay-card">
+                  <i class="fa-solid fa-wallet"></i>
+                  <div>
+                    <strong>Online Payment (Payme / Click Demo)</strong>
+                    <small>Tezkor onlayn to‘lov tizimi</small>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block mt-24">
+              <i class="fa-solid fa-lock"></i> Buyurtmani tasdiqlash
+            </button>
+          </form>
+
+          <aside class="checkout-summary-card" id="checkoutOrderSummary"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORDER SUCCESS PAGE VIEW -->
+    <section id="view-order-success" class="page-view">
+      <div class="container">
+        <div class="order-success-card" id="orderSuccessDetails"></div>
+      </div>
+    </section>
+
+    <!-- 7. WISHLIST PAGE VIEW -->
+    <section id="view-wishlist" class="page-view">
+      <div class="container">
+        <div class="page-title-bar">
+          <h1>My Wishlist (Sevimlilar)</h1>
+          <button class="btn btn-sm btn-outline" data-route="shop">Katalogga qaytish</button>
+        </div>
+        <div class="products-grid" id="wishlistPageGrid"></div>
+        <div id="wishlistEmptyState" class="empty-state-box" style="display:none;">
+          <i class="fa-regular fa-heart"></i>
+          <h3>Sevimlilar ro‘yxati bo‘sh</h3>
+          <p>Yoqtirgan LEGO to‘plamlaringizni yurakcha tugmasini bosib saqlab qo‘ying.</p>
+          <button class="btn btn-primary" data-route="shop">Mahsulotlarni ko‘rish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMPARE PAGE VIEW -->
+    <section id="view-compare" class="page-view">
+      <div class="container">
+        <div class="page-title-bar">
+          <h1>Product Comparison (Solishtirish)</h1>
+          <button class="btn btn-sm btn-outline" id="clearCompareBtn">Ro‘yxatni tozalash</button>
+        </div>
+        <div id="compareTableContainer"></div>
+      </div>
+    </section>
+
+    <!-- 9. USER ACCOUNT PAGE VIEW -->
+    <section id="view-account" class="page-view">
+      <div class="container" id="accountPageContainer"></div>
+    </section>
+
+    <!-- 10. ABOUT US PAGE VIEW -->
+    <section id="view-about" class="page-view">
+      <div class="container">
+        <div class="about-hero-banner">
+          <span class="badge-pill yellow">BIZ HAQIMIZDA</span>
+          <h1>BRICKLAND — Tasavvur va ijodkorlik makoni</h1>
+          <p>Biz 2018-yildan beri O‘zbekiston bozoriga faqat original LEGO konstruktorlari hamda bolalarning mantiqiy fikrlashini rivojlantiruvchi xavfsiz o‘yinchoqlarni yetkazib beramiz.</p>
+        </div>
+
+        <div class="about-mission-grid">
+          <div class="info-box-card">
+            <div class="f-icon red"><i class="fa-solid fa-bullseye"></i></div>
+            <h3>Bizning Maqsadimiz</h3>
+            <p>Har bir bolaga ekranlardan uzoqda, o‘z qo‘llari bilan yangi olamlar qurish, muhandislik va kreativ ko‘nikmalarni o‘yin orqali egallash imkoniyatini yaratish.</p>
+          </div>
+          <div class="info-box-card">
+            <div class="f-icon blue"><i class="fa-solid fa-gem"></i></div>
+            <h3>Bizning Qadriyatlarimiz</h3>
+            <p>Faqat original va ekologik xavfsiz ABS plastikdan tayyorlangan sertifikatlangan mahsulotlar, halol narxlar va har bir mijozga individual g‘amxo‘rlik.</p>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head center">
+            <span class="section-tag">JAMOAMIZ</span>
+            <h2>Bizning Professional Jamoa</h2>
+          </div>
+          <div class="team-grid">
+            <div class="team-card">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Asoschi" />
+              <h4>Sardor Karimov</h4>
+              <span>Asoschi & CEO</span>
+            </div>
+            <div class="team-card">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Mahsulotlar menejeri" />
+              <h4>Malika Azizova</h4>
+              <span>LEGO Kolleksiyalar Eksperti</span>
+            </div>
+            <div class="team-card">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Logistika rahbari" />
+              <h4>Jasur Rahimov</h4>
+              <span>Logistika & Mijozlar Xizmati</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT PAGE VIEW -->
+    <section id="view-contact" class="page-view">
+      <div class="container">
+        <div class="page-title-bar">
+          <h1>Biz bilan bog‘lanish (Contact Us)</h1>
+        </div>
+        <div class="contact-layout-grid">
+          <div class="contact-info-panel">
+            <h3>Aloqa ma'lumotlari</h3>
+            <p>Savollaringiz bormi? Bizning jamoamiz sizga yordam berishdan mamnun!</p>
+            <div class="c-info-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Telefon raqam</strong>
+                <span>+998 (71) 200-45-45</span>
+              </div>
+            </div>
+            <div class="c-info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Email manzil</strong>
+                <span>info@brickland.uz</span>
+              </div>
+            </div>
+            <div class="c-info-item">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Ish vaqti</strong>
+                <span>Har kuni: 09:00 — 22:00</span>
+              </div>
+            </div>
+            <div class="c-info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Markaziy do‘kon manzili</strong>
+                <span>Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</span>
+              </div>
+            </div>
+            <div class="map-placeholder-box">
+              <iframe
+                title="BRICKLAND Toshkent xaritasi"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=69.2720%2C41.3100%2C69.2950%2C41.3250&layer=mapnik"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form-card" novalidate>
+            <h3>Xabar yuborish</h3>
+            <div class="form-field">
+              <label>Full Name *</label>
+              <input type="text" name="fullName" required placeholder="Ismingiz va familiyangiz" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label>Email *</label>
+                <input type="email" name="email" required placeholder="email@domain.uz" />
+              </div>
+              <div class="form-field">
+                <label>Phone *</label>
+                <input type="tel" name="phone" required placeholder="+998 90 000 00 00" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Subject *</label>
+              <input type="text" name="subject" required placeholder="Mavzu (masalan: Buyurtma holati)" />
+            </div>
+            <div class="form-field">
+              <label>Message *</label>
+              <textarea name="message" rows="5" required placeholder="Xabaringizni bu yerga yozing..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ PAGE VIEW -->
+    <section id="view-faq" class="page-view">
+      <div class="container faq-container">
+        <div class="section-head center">
+          <span class="section-tag">YORDAM MARKAZI</span>
+          <h1>Ko‘p beriladigan savollar (FAQ)</h1>
+        </div>
+        <div class="accordion-list" id="faqAccordionList"></div>
+      </div>
+    </section>
+
+    <!-- 13. CUSTOM 404 PAGE VIEW -->
+    <section id="view-404" class="page-view">
+      <div class="container not-found-box">
+        <div class="nf-code">4<span class="yellow-brick">0</span>4</div>
+        <h2>Voy! Bu LEGO qismi topilmadi</h2>
+        <p>Siz qidirayotgan sahifa o‘chirilgan yoki manzil noto‘g‘ri kiritilgan.</p>
+        <button class="btn btn-primary btn-lg" data-route="home">Bosh sahifaga qaytish</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <a href="#home" class="brand-logo" data-route="home">
+          <div class="lego-stud-logo"><span></span><span></span><span></span><span></span></div>
+          <div class="logo-text">BRICK<b>LAND</b></div>
+        </a>
+        <p>Original LEGO konstruktorlari, kolleksiya modellari va bolalar uchun rivojlantiruvchi o‘yinchoqlarning eng yirik onlayn do‘koni.</p>
+        <div class="social-links">
+          <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home" data-route="home">Home</a></li>
+          <li><a href="#shop" data-route="shop">Shop Catalog</a></li>
+          <li><a href="#shop?tag=new" data-route="shop" data-filter-tag="new">New Arrivals</a></li>
+          <li><a href="#shop?tag=bestseller" data-route="shop" data-filter-tag="bestseller">Best Sellers</a></li>
+          <li><a href="#about" data-route="about">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#faq" data-route="faq">FAQ — Savol-javoblar</a></li>
+          <li><a href="#contact" data-route="contact">Contact Us</a></li>
+          <li><a href="#account" data-route="account">My Account & Orders</a></li>
+          <li><a href="#wishlist" data-route="wishlist">My Wishlist</a></li>
+          <li><a href="#compare" data-route="compare">Product Comparison</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#shop?category=LEGO City" data-route="shop" data-filter-cat="LEGO City">LEGO City</a></li>
+          <li><a href="#shop?category=LEGO Technic" data-route="shop" data-filter-cat="LEGO Technic">LEGO Technic</a></li>
+          <li><a href="#shop?category=LEGO Star Wars" data-route="shop" data-filter-cat="LEGO Star Wars">LEGO Star Wars</a></li>
+          <li><a href="#shop?category=LEGO Ninjago" data-route="shop" data-filter-cat="LEGO Ninjago">LEGO Ninjago</a></li>
+          <li><a href="#shop?category=Educational Toys" data-route="shop" data-filter-cat="Educational Toys">Educational Toys</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Yangi kelgan to‘plamlar va maxsus aksiyalardan birinchi bo‘lib xabardor bo‘ling.</p>
+        <form class="footer-nl-form" id="footerNewsletterForm" novalidate>
+          <input type="email" placeholder="Email manzilingiz" required />
+          <button type="submit" aria-label="Yuborish"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="payment-badges">
+          <span>UZCARD</span>
+          <span>HUMO</span>
+          <span>VISA</span>
+          <span>MC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 BRICKLAND — LEGO & Toys Store. Barcha huquqlar himoyalangan.</p>
+        <div class="legal-links">
+          <a href="#faq" data-route="faq">Privacy Policy</a>
+          <a href="#faq" data-route="faq">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT MINI CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Tezkor savatcha">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Savatcha (<span id="drawerCartCount">0</span>)</h3>
+      <button id="closeCartDrawerBtn" class="close-drawer-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter"></div>
+  </aside>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickViewModal">
+    <div class="modal-dialog quick-view-dialog">
+      <button class="modal-close-btn" id="closeQuickViewBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- PROMOTIONAL POPUP -->
+  <div class="modal-backdrop" id="promoPopupModal">
+    <div class="modal-dialog promo-dialog">
+      <button class="modal-close-btn" id="closePromoPopupBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="promo-popup-inner">
+        <span class="badge-pill yellow">MAXSUS SOVG‘A</span>
+        <h2>Birinchi buyurtmangizga 10% CHEGIRMA!</h2>
+        <p>Savatchada <strong>BRICK10</strong> promokodini kiriting va barcha LEGO konstruktorlariga chegirma oling.</p>
+        <div class="promo-code-copy">
+          <code>BRICK10</code>
+          <button class="btn btn-sm btn-primary" id="copyPromoCodeBtn">Nusxalash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Mobil pastki navigatsiya">
+    <button data-route="home" class="active"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button data-route="shop"><i class="fa-solid fa-store"></i><span>Shop</span></button>
+    <button id="mobileBottomSearchBtn"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button data-route="wishlist"><i class="fa-solid fa-heart"></i><span>Wishlist</span></button>
+    <button data-route="cart"><i class="fa-solid fa-bag-shopping"></i><span>Cart</span></button>
+  </nav>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookieBanner" style="display:none;">
+    <p>Saytimiz sizga eng yaxshi xarid tajribasini taqdim etish uchun cookie va localStorage texnologiyalaridan foydalanadi.</p>
+    <button class="btn btn-sm btn-yellow" id="acceptCookieBtn">Tushunarli</button>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Yuqoriga chiqish">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       COMPLETE VANILLA JAVASCRIPT E-COMMERCE ENGINE
+       ========================================================================== -->
+  <script>
+    /**
+     * 1. PRODUCT CATALOG (24 Realistic LEGO & Educational Toy Sets)
+     */
+    const PRODUCTS = [
+      {
+        id: 'lego-101', sku: 'LEGO-60366', title: 'LEGO City Ski and Climbing Center',
+        category: 'LEGO City', brand: 'LEGO', age: '6+', pieces: 1045,
+        price: 1450000, oldPrice: 1750000, rating: 4.9, reviewsCount: 142,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Qishki sport turlari, chang‘i uchish yo‘lagi, lift va qoyaga chiqish devoriga ega ulkan LEGO City majmuasi. 8 ta minifigura bilan birga keladi.'
+      },
+      {
+        id: 'lego-102', sku: 'LEGO-42154', title: 'LEGO Technic 2022 Ford GT Supercar',
+        category: 'LEGO Technic', brand: 'LEGO', age: '18+', pieces: 1466,
+        price: 1890000, oldPrice: 2200000, rating: 5.0, reviewsCount: 318,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: '1:12 masshtabdagi haqiqiy V6 porshenli dvigatel, ochiladigan eshiklar va sozlanuvchi spoylerga ega muhandislik durdonasi.'
+      },
+      {
+        id: 'lego-103', sku: 'LEGO-75355', title: 'LEGO Star Wars X-Wing Starfighter UCS',
+        category: 'LEGO Star Wars', brand: 'LEGO', age: '18+', pieces: 1949,
+        price: 3450000, oldPrice: 3900000, rating: 4.9, reviewsCount: 276,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Lyuk Skayuoker va R2-D2 figuralari bilan Ultimate Collector Series kolleksion kosmik qiruvchisi.'
+      },
+      {
+        id: 'lego-104', sku: 'LEGO-41748', title: 'LEGO Friends Heartlake City Community Center',
+        category: 'LEGO Friends', brand: 'LEGO', age: '9+', pieces: 1513,
+        price: 1620000, oldPrice: null, rating: 4.8, reviewsCount: 94,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: '4 qavatli modulli ijodkorlik markazi: musiqa studiyasi, rassomchilik xonasi va tom ustidagi bog‘.'
+      },
+      {
+        id: 'lego-105', sku: 'LEGO-71799', title: 'LEGO Ninjago City Markets Mega Set',
+        category: 'LEGO Ninjago', brand: 'LEGO', age: '14+', pieces: 6163,
+        price: 5400000, oldPrice: 5950000, rating: 5.0, reviewsCount: 412,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Eng yirik Ninjago to‘plami! Kanat yo‘li, 21 ta noyob minifigura va 4 qavatli sharqona bozor majmuasi.'
+      },
+      {
+        id: 'lego-106', sku: 'LEGO-31141', title: 'LEGO Creator 3-in-1 Main Street',
+        category: 'LEGO Creator', brand: 'LEGO', age: '9+', pieces: 1459,
+        price: 1580000, oldPrice: null, rating: 4.7, reviewsCount: 68,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Bitta qutidan 3 xil model: Mehmonxona ko‘chasi, Art-deko osmono‘par bino yoki bozor maydoni.'
+      },
+      {
+        id: 'lego-107', sku: 'LEGO-10984', title: 'LEGO Duplo Organic Garden Set',
+        category: 'LEGO Duplo', brand: 'LEGO', age: '2+', pieces: 43,
+        price: 420000, oldPrice: 490000, rating: 4.9, reviewsCount: 185,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Kichkintoylar uchun yirik va xavfsiz detallar: sabzavotlar, quyosh, bulut va tabiatni o‘rganish to‘plami.'
+      },
+      {
+        id: 'toy-108', sku: 'EDU-9012', title: 'STEM Robotics & Gear Builder 320 Pcs',
+        category: 'Educational Toys', brand: 'SmartKids', age: '6+', pieces: 320,
+        price: 680000, oldPrice: 820000, rating: 4.8, reviewsCount: 79,
+        inStock: true, tags: ['new', 'sale'],
+        image: 'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Motorli mexanizmlar va tishli g‘ildiraklar yordamida harakatlanuvchi robotlar yasash uchun STEM konstruktori.'
+      },
+      {
+        id: 'lego-109', sku: 'LEGO-60379', title: 'LEGO City Deep-Sea Explorer Submarine',
+        category: 'LEGO City', brand: 'LEGO', age: '7+', pieces: 842,
+        price: 1290000, oldPrice: null, rating: 4.7, reviewsCount: 53,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Okean tubini tadqiq etuvchi suv osti kemasi, akulalar va cho‘kkan kema xazinasi.'
+      },
+      {
+        id: 'lego-110', sku: 'LEGO-42161', title: 'LEGO Technic Lamborghini Huracán Tecnica',
+        category: 'LEGO Technic', brand: 'LEGO', age: '9+', pieces: 806,
+        price: 890000, oldPrice: 1050000, rating: 4.9, reviewsCount: 211,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Yorqin yashil rangdagi V10 dvigatelli Lamborghini sportkari.'
+      },
+      {
+        id: 'lego-111', sku: 'LEGO-75367', title: 'LEGO Star Wars Millennium Falcon Collector',
+        category: 'LEGO Star Wars', brand: 'LEGO', age: '9+', pieces: 1351,
+        price: 2150000, oldPrice: null, rating: 4.9, reviewsCount: 164,
+        inStock: true, tags: ['bestseller'],
+        image: 'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Afsonaviy Ming Yillik Lochin kosmik kemasi va 7 ta mashhur qahramon figuralari.'
+      },
+      {
+        id: 'lego-112', sku: 'LEGO-41757', title: 'LEGO Friends Botanical Garden',
+        category: 'LEGO Friends', brand: 'LEGO', age: '12+', pieces: 1072,
+        price: 1180000, oldPrice: 1350000, rating: 4.9, reviewsCount: 129,
+        inStock: true, tags: ['sale'],
+        image: 'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Shaffof gumbazli issiqxona, ekzotik o‘simliklar va aylanuvchi kapalaklar kolleksiyasi.'
+      },
+      {
+        id: 'lego-113', sku: 'LEGO-71796', title: 'LEGO Ninjago Elemental Dragon vs. Empress Mech',
+        category: 'LEGO Ninjago', brand: 'LEGO', age: '9+', pieces: 1038,
+        price: 1340000, oldPrice: null, rating: 4.8, reviewsCount: 87,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Oltin qanotli ajdaho va ulkan mexanik robot jangi to‘plami.'
+      },
+      {
+        id: 'lego-114', sku: 'LEGO-31136', title: 'LEGO Creator 3-in-1 Exotic Parrot',
+        category: 'LEGO Creator', brand: 'LEGO', age: '7+', pieces: 253,
+        price: 360000, oldPrice: 430000, rating: 4.8, reviewsCount: 156,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Tropik to‘tiqush, baliq yoki qurbaqa shakliga o‘zgaruvchi yorqin rangli to‘plam.'
+      },
+      {
+        id: 'lego-115', sku: 'LEGO-10975', title: 'LEGO Duplo Wild Animals of the World',
+        category: 'LEGO Duplo', brand: 'LEGO', age: '2+', pieces: 142,
+        price: 1490000, oldPrice: null, rating: 4.9, reviewsCount: 112,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Dunyo qit’alaridagi 22 ta yovvoyi hayvon figuralari va ovozli kubik.'
+      },
+      {
+        id: 'toy-116', sku: 'EDU-4410', title: 'Magnetic Tiles 3D Architecture 120 Pcs',
+        category: 'Educational Toys', brand: 'MagnaWorld', age: '4+', pieces: 120,
+        price: 540000, oldPrice: 650000, rating: 4.9, reviewsCount: 204,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Kuchli magnitli rang-barang geometrik shakllar — qasrlar va 3D binolar qurish uchun.'
+      },
+      {
+        id: 'lego-117', sku: 'LEGO-60316', title: 'LEGO City Police Station Chase',
+        category: 'LEGO City', brand: 'LEGO', age: '6+', pieces: 668,
+        price: 920000, oldPrice: null, rating: 4.6, reviewsCount: 74,
+        inStock: true, tags: [],
+        image: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: '3 qavatli politsiya bo‘limi, patrul mashinasi, vertolyot va axlat tashuvchi mashina.'
+      },
+      {
+        id: 'lego-118', sku: 'LEGO-42145', title: 'LEGO Technic Airbus H175 Rescue Helicopter',
+        category: 'LEGO Technic', brand: 'LEGO', age: '11+', pieces: 2001,
+        price: 2650000, oldPrice: 2990000, rating: 4.9, reviewsCount: 98,
+        inStock: true, tags: ['sale'],
+        image: 'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Elektr motorli aylanuvchi parraklar va tortiluvchi shassiga ega qutqaruv vertolyoti.'
+      },
+      {
+        id: 'lego-119', sku: 'LEGO-75347', title: 'LEGO Star Wars TIE Bomber',
+        category: 'LEGO Star Wars', brand: 'LEGO', age: '9+', pieces: 625,
+        price: 840000, oldPrice: null, rating: 4.8, reviewsCount: 119,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Dart Veyder va Imperiya uchuvchilari bilan kosmik bombardimonchi kema.'
+      },
+      {
+        id: 'lego-120', sku: 'LEGO-41731', title: 'LEGO Friends Heartlake International School',
+        category: 'LEGO Friends', brand: 'LEGO', age: '8+', pieces: 985,
+        price: 1150000, oldPrice: null, rating: 4.7, reviewsCount: 61,
+        inStock: false, tags: [],
+        image: 'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Zamonaviy xalqaro maktab binosi, laboratoriya va oshxona xonalari bilan.'
+      },
+      {
+        id: 'lego-121', sku: 'LEGO-71785', title: 'LEGO Ninjago Jay’s Titan Mech',
+        category: 'LEGO Ninjago', brand: 'LEGO', age: '9+', pieces: 794,
+        price: 990000, oldPrice: 1150000, rating: 4.8, reviewsCount: 83,
+        inStock: true, tags: ['sale'],
+        image: 'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Chaqmoq ustasi Jeyning ulkan qilichli Titan roboti.'
+      },
+      {
+        id: 'lego-122', sku: 'LEGO-31139', title: 'LEGO Creator 3-in-1 Cozy House',
+        category: 'LEGO Creator', brand: 'LEGO', age: '8+', pieces: 808,
+        price: 860000, oldPrice: null, rating: 4.7, reviewsCount: 49,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Shinam oilaviy uy, kanal bo‘yidagi uy yoki ko‘l bo‘yidagi kottej.'
+      },
+      {
+        id: 'toy-123', sku: 'EDU-7701', title: 'Montessori Wooden Logic & Math Board',
+        category: 'Educational Toys', brand: 'SmartKids', age: '2+', pieces: 85,
+        price: 290000, oldPrice: 350000, rating: 4.9, reviewsCount: 167,
+        inStock: true, tags: ['bestseller', 'sale'],
+        image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Tabiiy yog‘ochdan tayyorlangan ranglar, sonlar va mayda motorikani rivojlantiruvchi o‘yin.'
+      },
+      {
+        id: 'toy-124', sku: 'EDU-8820', title: 'Junior Electronic Circuit Lab 180 Experiments',
+        category: 'Educational Toys', brand: 'TechPlay', age: '7+', pieces: 64,
+        price: 490000, oldPrice: null, rating: 4.8, reviewsCount: 92,
+        inStock: true, tags: ['new'],
+        image: 'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=800&q=80',
+        gallery: [
+          'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Lehimlashsiz 180 ta xavfsiz elektr zanjir va radio tajribalarini yig‘ish laboratoriyasi.'
+      }
+    ];
+
+    const CATEGORIES_META = [
+      { name: 'LEGO City', img: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Technic', img: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Friends', img: 'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Star Wars', img: 'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Creator', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Ninjago', img: 'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=300&q=80' },
+      { name: 'LEGO Duplo', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=300&q=80' },
+      { name: 'Educational Toys', img: 'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=300&q=80' }
+    ];
+
+    const I18N = {
+      uz: {
+        top_promo: '500 000 so‘mdan yuqori buyurtmalarga BEPUL yetkazib berish!',
+        nav_home: 'Home',
+        nav_shop: 'Shop',
+        hero_title: 'BUILD YOUR OWN WORLD',
+        hero_desc: 'Bolalar va kattalar uchun original LEGO konstruktorlari, muhandislik to‘plamlari va aqlni charxlovchi rivojlantiruvchi o‘yinchoqlar olamiga xush kelibsiz!',
+        shop_now: 'Shop Now',
+        explore_col: 'Explore Collection'
+      },
+      ru: {
+        top_promo: 'БЕСПЛАТНАЯ доставка при заказе от 500 000 сум!',
+        nav_home: 'Главная',
+        nav_shop: 'Каталог',
+        hero_title: 'ПОСТРОЙ СВОЙ МИР',
+        hero_desc: 'Оригинальные конструкторы LEGO, инженерные наборы и развивающие игрушки для детей и взрослых!',
+        shop_now: 'Купить сейчас',
+        explore_col: 'Коллекции'
+      },
+      en: {
+        top_promo: 'FREE delivery on orders over 500,000 UZS!',
+        nav_home: 'Home',
+        nav_shop: 'Shop',
+        hero_title: 'BUILD YOUR OWN WORLD',
+        hero_desc: 'Welcome to the world of authentic LEGO sets, engineering models, and creative educational toys for kids and adults!',
+        shop_now: 'Shop Now',
+        explore_col: 'Explore Collection'
+      }
+    };
+
+    const CURRENCY_RATES = {
+      UZS: { rate: 1, symbol: 'so‘m', position: 'after' },
+      USD: { rate: 1 / 12800, symbol: '$', position: 'before' },
+      RUB: { rate: 1 / 135, symbol: '₽', position: 'after' }
+    };
+
+    /**
+     * 2. APPLICATION STATE & STORAGE
+     */
+    const Store = {
+      state: {
+        route: 'home',
+        productId: null,
+        cart: JSON.parse(localStorage.getItem('bl_cart') || '[]'),
+        wishlist: JSON.parse(localStorage.getItem('bl_wishlist') || '[]'),
+        compare: JSON.parse(localStorage.getItem('bl_compare') || '[]'),
+        recentlyViewed: JSON.parse(localStorage.getItem('bl_recent') || '[]'),
+        orders: JSON.parse(localStorage.getItem('bl_orders') || '[]'),
+        user: JSON.parse(localStorage.getItem('bl_user') || 'null'),
+        promoCode: localStorage.getItem('bl_promo') || '',
+        currency: localStorage.getItem('bl_currency') || 'UZS',
+        lang: localStorage.getItem('bl_lang') || 'uz',
+        theme: localStorage.getItem('bl_theme') || 'light',
+        lastOrder: null,
+        filters: {
+          search: '',
+          categories: [],
+          brands: [],
+          age: 'all',
+          maxPrice: 6000000,
+          minRating: 0,
+          discountOnly: false,
+          inStockOnly: false,
+          tag: 'all',
+          sort: 'featured'
+        }
+      },
+
+      save() {
+        localStorage.setItem('bl_cart', JSON.stringify(this.state.cart));
+        localStorage.setItem('bl_wishlist', JSON.stringify(this.state.wishlist));
+        localStorage.setItem('bl_compare', JSON.stringify(this.state.compare));
+        localStorage.setItem('bl_recent', JSON.stringify(this.state.recentlyViewed));
+        localStorage.setItem('bl_orders', JSON.stringify(this.state.orders));
+        localStorage.setItem('bl_user', JSON.stringify(this.state.user));
+        localStorage.setItem('bl_promo', this.state.promoCode);
+        localStorage.setItem('bl_currency', this.state.currency);
+        localStorage.setItem('bl_lang', this.state.lang);
+        localStorage.setItem('bl_theme', this.state.theme);
+        this.updateBadges();
+      },
+
+      formatPrice(uzsAmount) {
+        const cfg = CURRENCY_RATES[this.state.currency] || CURRENCY_RATES.UZS;
+        const converted = uzsAmount * cfg.rate;
+        if (this.state.currency === 'UZS') {
+          return Math.round(converted).toLocaleString('ru-RU') + ' so‘m';
+        }
+        const formatted = converted.toFixed(2);
+        return cfg.position === 'before' ? `${cfg.symbol}${formatted}` : `${formatted} ${cfg.symbol}`;
+      },
+
+      toast(msg, icon = 'fa-circle-check') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = `<i class="fa-solid ${icon}" style="color:var(--lego-yellow)"></i><span>${msg}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(12px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      },
+
+      updateBadges() {
+        const cartTotalQty = this.state.cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('cartBadge').textContent = cartTotalQty;
+        document.getElementById('drawerCartCount').textContent = cartTotalQty;
+        document.getElementById('wishlistBadge').textContent = this.state.wishlist.length;
+        document.getElementById('compareBadge').textContent = this.state.compare.length;
+      },
+
+      addToCart(productId, qty = 1) {
+        const prod = PRODUCTS.find(p => p.id === productId);
+        if (!prod) return;
+        if (!prod.inStock) {
+          this.toast('Kechirasiz, bu mahsulot hozirda omborda yo‘q', 'fa-circle-exclamation');
+          return;
+        }
+        const existing = this.state.cart.find(i => i.id === productId);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          this.state.cart.push({ id: productId, qty });
+        }
+        this.save();
+        this.renderCartDrawer();
+        this.toast(`"${prod.title}" savatchaga qo‘shildi!`);
+      },
+
+      updateCartQty(productId, delta) {
+        const idx = this.state.cart.findIndex(i => i.id === productId);
+        if (idx === -1) return;
+        this.state.cart[idx].qty += delta;
+        if (this.state.cart[idx].qty <= 0) {
+          this.state.cart.splice(idx, 1);
+        }
+        this.save();
+        this.renderCartDrawer();
+        if (this.state.route === 'cart') App.renderCartPage();
+        if (this.state.route === 'checkout') App.renderCheckoutSummary();
+      },
+
+      removeFromCart(productId) {
+        this.state.cart = this.state.cart.filter(i => i.id !== productId);
+        this.save();
+        this.renderCartDrawer();
+        if (this.state.route === 'cart') App.renderCartPage();
+        if (this.state.route === 'checkout') App.renderCheckoutSummary();
+        this.toast('Mahsulot savatchadan o‘chirildi', 'fa-trash');
+      },
+
+      getCartTotals() {
+        let subtotal = 0;
+        this.state.cart.forEach(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.id);
+          if (p) subtotal += p.price * item.qty;
+        });
+        const discount = this.state.promoCode.toUpperCase() === 'BRICK10' ? Math.round(subtotal * 0.1) : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const delivery = afterDiscount === 0 || afterDiscount >= 500000 ? 0 : 35000;
+        const total = afterDiscount + delivery;
+        return { subtotal, discount, delivery, total };
+      },
+
+      toggleWishlist(productId) {
+        const idx = this.state.wishlist.indexOf(productId);
+        if (idx > -1) {
+          this.state.wishlist.splice(idx, 1);
+          this.toast('Sevimlilardan olib tashlandi', 'fa-heart-crack');
+        } else {
+          this.state.wishlist.push(productId);
+          this.toast('Sevimlilarga qo‘shildi!', 'fa-heart');
+        }
+        this.save();
+        App.refreshDynamicView();
+      },
+
+      toggleCompare(productId) {
+        const idx = this.state.compare.indexOf(productId);
+        if (idx > -1) {
+          this.state.compare.splice(idx, 1);
+          this.toast('Solishtirish ro‘yxatidan olib tashlandi', 'fa-code-compare');
+        } else {
+          if (this.state.compare.length >= 4) {
+            this.toast('Maksimal 4 ta mahsulotni solishtirish mumkin', 'fa-circle-exclamation');
+            return;
+          }
+          this.state.compare.push(productId);
+          this.toast('Solishtirish ro‘yxatiga qo‘shildi', 'fa-code-compare');
+        }
+        this.save();
+        App.refreshDynamicView();
+      },
+
+      addRecentlyViewed(productId) {
+        this.state.recentlyViewed = this.state.recentlyViewed.filter(id => id !== productId);
+        this.state.recentlyViewed.unshift(productId);
+        if (this.state.recentlyViewed.length > 4) {
+          this.state.recentlyViewed = this.state.recentlyViewed.slice(0, 4);
+        }
+        this.save();
+      },
+
+      renderCartDrawer() {
+        const body = document.getElementById('cartDrawerBody');
+        const footer = document.getElementById('cartDrawerFooter');
+        if (this.state.cart.length === 0) {
+          body.innerHTML = `
+            <div style="text-align:center; padding:48px 16px;">
+              <i class="fa-solid fa-bag-shopping" style="font-size:44px; color:var(--lego-yellow); margin-bottom:12px;"></i>
+              <h4>Savatchangiz bo‘sh</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin:8px 0 18px;">Ajoyib LEGO to‘plamlarini tanlang!</p>
+              <button class="btn btn-primary btn-sm" onclick="App.closeDrawers(); App.navigate('shop');">Katalogga o‘tish</button>
+            </div>
+          `;
+          footer.innerHTML = '';
+          return;
+        }
+
+        body.innerHTML = this.state.cart.map(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.id);
+          if (!p) return '';
+          return `
+            <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-color); align-items:center;">
+              <img src="${p.image}" alt="${p.title}" style="width:62px; height:62px; border-radius:10px; object-fit:cover;" />
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
+                <div style="font-size:13px; font-weight:800; color:var(--lego-blue); margin:3px 0;">${this.formatPrice(p.price)}</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button onclick="Store.updateCartQty('${p.id}', -1)" style="width:24px; height:24px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-subtle); cursor:pointer;">-</button>
+                  <span style="font-size:13px; font-weight:700;">${item.qty}</span>
+                  <button onclick="Store.updateCartQty('${p.id}', 1)" style="width:24px; height:24px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-subtle); cursor:pointer;">+</button>
+                </div>
+              </div>
+              <button onclick="Store.removeFromCart('${p.id}')" style="background:none; border:none; color:var(--lego-red); cursor:pointer;" title="O‘chirish">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        const totals = this.getCartTotals();
+        footer.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; margin-bottom:12px;">
+            <span>Jami:</span>
+            <span>${this.formatPrice(totals.total)}</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.closeDrawers(); App.navigate('cart');">Savatcha</button>
+            <button class="btn btn-primary btn-sm" onclick="App.closeDrawers(); App.navigate('checkout');">Checkout</button>
+          </div>
+        `;
+      }
+    };
+
+    /**
+     * 3. UI CARD RENDERING HELPERS
+     */
+    function createProductCardHTML(p) {
+      const discountPct = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+      const isWish = Store.state.wishlist.includes(p.id);
+      const isComp = Store.state.compare.includes(p.id);
+      return `
+        <article class="product-card">
+          <div class="p-card-media" onclick="App.openProduct('${p.id}')">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
+            <div class="p-badges">
+              ${!p.inStock ? '<span class="p-badge out">Tugagan</span>' : ''}
+              ${discountPct > 0 ? `<span class="p-badge sale">-${discountPct}%</span>` : ''}
+              ${p.tags.includes('new') ? '<span class="p-badge new">NEW</span>' : ''}
+              ${p.tags.includes('bestseller') ? '<span class="p-badge best">TOP</span>' : ''}
+            </div>
+            <div class="p-quick-actions" onclick="event.stopPropagation()">
+              <button class="p-icon-btn ${isWish ? 'active-wish' : ''}" onclick="Store.toggleWishlist('${p.id}')" title="Wishlist">
+                <i class="${isWish ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+              <button class="p-icon-btn ${isComp ? 'active-comp' : ''}" onclick="Store.toggleCompare('${p.id}')" title="Solishtirish">
+                <i class="fa-solid fa-code-compare"></i>
+              </button>
+              <button class="p-icon-btn" onclick="App.openQuickView('${p.id}')" title="Quick View">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="p-card-body">
+            <div class="p-meta-top">
+              <span>${p.category}</span>
+              <span>${p.age} • ${p.pieces} pcs</span>
+            </div>
+            <h3 class="p-title" onclick="App.openProduct('${p.id}')">${p.title}</h3>
+            <div class="p-rating">
+              <i class="fa-solid fa-star"></i> ${p.rating.toFixed(1)} <span>(${p.reviewsCount})</span>
+            </div>
+            <div class="p-price-row">
+              <span class="p-price-now">${Store.formatPrice(p.price)}</span>
+              ${p.oldPrice ? `<span class="p-price-old">${Store.formatPrice(p.oldPrice)}</span>` : ''}
+            </div>
+            <button class="p-add-btn" onclick="Store.addToCart('${p.id}')" ${!p.inStock ? 'disabled' : ''}>
+              <i class="fa-solid fa-bag-shopping"></i> ${p.inStock ? 'Add to Cart' : 'Out of Stock'}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * 4. MAIN APPLICATION CONTROLLER
+     */
+    const App = {
+      init() {
+        this.applyTheme(Store.state.theme);
+        this.applyLanguage(Store.state.lang);
+        document.getElementById('currencySwitcher').value = Store.state.currency;
+        document.getElementById('langSwitcher').value = Store.state.lang;
+
+        Store.updateBadges();
+        Store.renderCartDrawer();
+        this.populateHeaderDropdown();
+        this.renderHomeSections();
+        this.initShopFiltersUI();
+        this.renderFAQ();
+        this.bindEvents();
+        this.startCountdowns();
+        this.animateCounters();
+
+        // Cookie & Promo Popup
+        if (!localStorage.getItem('bl_cookie_accepted')) {
+          document.getElementById('cookieBanner').style.display = 'flex';
+        }
+        if (!sessionStorage.getItem('bl_promo_shown')) {
+          setTimeout(() => {
+            document.getElementById('promoPopupModal').classList.add('open');
+            sessionStorage.setItem('bl_promo_shown', '1');
+          }, 3500);
+        }
+
+        // Hide page loader
+        setTimeout(() => {
+          document.getElementById('pageLoader').classList.add('hidden');
+        }, 450);
+      },
+
+      bindEvents() {
+        // Route links delegation
+        document.addEventListener('click', (e) => {
+          const routeEl = e.target.closest('[data-route]');
+          if (routeEl) {
+            e.preventDefault();
+            const route = routeEl.dataset.route;
+            const filterCat = routeEl.dataset.filterCat;
+            const filterBrand = routeEl.dataset.filterBrand;
+            const filterTag = routeEl.dataset.filterTag;
+
+            if (route === 'shop') {
+              this.resetFilters(false);
+              if (filterCat) Store.state.filters.categories = [filterCat];
+              if (filterBrand) Store.state.filters.brands = [filterBrand];
+              if (filterTag) Store.state.filters.tag = filterTag;
+              this.syncFilterInputs();
+            }
+            this.closeDrawers();
+            this.navigate(route);
+          }
+        });
+
+        // Theme, Language, Currency
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const next = Store.state.theme === 'light' ? 'dark' : 'light';
+          Store.state.theme = next;
+          Store.save();
+          this.applyTheme(next);
+        });
+
+        document.getElementById('langSwitcher').addEventListener('change', (e) => {
+          Store.state.lang = e.target.value;
+          Store.save();
+          this.applyLanguage(e.target.value);
+          Store.toast('Til o‘zgartirildi: ' + e.target.value.toUpperCase());
+        });
+
+        document.getElementById('currencySwitcher').addEventListener('change', (e) => {
+          Store.state.currency = e.target.value;
+          Store.save();
+          Store.renderCartDrawer();
+          this.refreshDynamicView();
+          Store.toast('Valyuta o‘zgartirildi: ' + e.target.value);
+        });
+
+        // Mobile Menu & Cart Drawers
+        document.getElementById('mobileMenuOpenBtn').addEventListener('click', () => {
+          document.getElementById('mobileDrawer').classList.add('open');
+          document.getElementById('mobileDrawerBackdrop').classList.add('open');
+        });
+        document.getElementById('mobileMenuCloseBtn').addEventListener('click', () => this.closeDrawers());
+        document.getElementById('mobileDrawerBackdrop').addEventListener('click', () => this.closeDrawers());
+
+        document.getElementById('headerCartBtn').addEventListener('click', () => {
+          Store.renderCartDrawer();
+          document.getElementById('cartDrawer').classList.add('open');
+          document.getElementById('cartDrawerBackdrop').classList.add('open');
+        });
+        document.getElementById('closeCartDrawerBtn').addEventListener('click', () => this.closeDrawers());
+        document.getElementById('cartDrawerBackdrop').addEventListener('click', () => this.closeDrawers());
+
+        // Search Toggle & Live Search
+        const searchBar = document.getElementById('liveSearchBar');
+        const globalInput = document.getElementById('globalSearchInput');
+        const suggestionsBox = document.getElementById('searchSuggestionsDropdown');
+        const clearSearchBtn = document.getElementById('clearGlobalSearchBtn');
+
+        document.getElementById('headerSearchToggle').addEventListener('click', () => {
+          searchBar.classList.toggle('open');
+          if (searchBar.classList.contains('open')) globalInput.focus();
+        });
+        document.getElementById('mobileBottomSearchBtn').addEventListener('click', () => {
+          searchBar.classList.add('open');
+          globalInput.focus();
+        });
+
+        globalInput.addEventListener('input', (e) => {
+          const q = e.target.value.trim();
+          clearSearchBtn.style.display = q ? 'block' : 'none';
+          if (q.length < 2) {
+            suggestionsBox.classList.remove('open');
+            return;
+          }
+          const matches = PRODUCTS.filter(p =>
+            p.title.toLowerCase().includes(q.toLowerCase()) ||
+            p.category.toLowerCase().includes(q.toLowerCase()) ||
+            p.brand.toLowerCase().includes(q.toLowerCase())
+          ).slice(0, 6);
+
+          if (matches.length === 0) {
+            suggestionsBox.innerHTML = `<div style="padding:16px; text-align:center; color:var(--text-muted); font-size:13.5px;">"${q}" bo‘yicha natija topilmadi</div>`;
+          } else {
+            suggestionsBox.innerHTML = matches.map(p => `
+              <div class="suggestion-item" onclick="App.openProduct('${p.id}'); document.getElementById('liveSearchBar').classList.remove('open');">
+                <img src="${p.image}" alt="${p.title}" />
+                <div style="flex:1;">
+                  <div style="font-weight:700; font-size:13.5px;">${p.title}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${p.category} • ${Store.formatPrice(p.price)}</div>
+                </div>
+              </div>
+            `).join('');
+          }
+          suggestionsBox.classList.add('open');
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          globalInput.value = '';
+          clearSearchBtn.style.display = 'none';
+          suggestionsBox.classList.remove('open');
+        });
+
+        // Shop Filters Listeners
+        document.getElementById('shopSearchInput').addEventListener('input', (e) => {
+          Store.state.filters.search = e.target.value;
+          this.renderShopCatalog();
+        });
+        document.getElementById('filterMaxPrice').addEventListener('input', (e) => {
+          const val = parseInt(e.target.value, 10);
+          Store.state.filters.maxPrice = val;
+          document.getElementById('priceRangeValLabel').textContent = Store.formatPrice(val);
+          this.renderShopCatalog();
+        });
+        document.getElementById('filterMinRating').addEventListener('change', (e) => {
+          Store.state.filters.minRating = parseFloat(e.target.value);
+          this.renderShopCatalog();
+        });
+        document.getElementById('filterDiscountOnly').addEventListener('change', (e) => {
+          Store.state.filters.discountOnly = e.target.checked;
+          this.renderShopCatalog();
+        });
+        document.getElementById('filterInStockOnly').addEventListener('change', (e) => {
+          Store.state.filters.inStockOnly = e.target.checked;
+          this.renderShopCatalog();
+        });
+        document.getElementById('shopSortSelect').addEventListener('change', (e) => {
+          Store.state.filters.sort = e.target.value;
+          this.renderShopCatalog();
+        });
+        document.getElementById('resetAllFiltersBtn').addEventListener('click', () => this.resetFilters(true));
+        document.getElementById('emptyResetFiltersBtn').addEventListener('click', () => this.resetFilters(true));
+        document.getElementById('mobileFilterToggleBtn').addEventListener('click', () => {
+          document.getElementById('shopFilterSidebar').classList.toggle('open');
+        });
+
+        // Modals Close
+        document.getElementById('closeQuickViewBtn').addEventListener('click', () => {
+          document.getElementById('quickViewModal').classList.remove('open');
+        });
+        document.getElementById('closePromoPopupBtn').addEventListener('click', () => {
+          document.getElementById('promoPopupModal').classList.remove('open');
+        });
+        document.getElementById('copyPromoCodeBtn').addEventListener('click', () => {
+          navigator.clipboard?.writeText('BRICK10');
+          Store.state.promoCode = 'BRICK10';
+          Store.save();
+          Store.toast('BRICK10 promokodi nusxalandi va savatchaga qo‘llandi!');
+          document.getElementById('promoPopupModal').classList.remove('open');
+        });
+
+        // Cookie & Scroll Top
+        document.getElementById('acceptCookieBtn').addEventListener('click', () => {
+          localStorage.setItem('bl_cookie_accepted', '1');
+          document.getElementById('cookieBanner').style.display = 'none';
+        });
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+          scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Clear Recently Viewed & Compare
+        document.getElementById('clearRecentlyViewedBtn').addEventListener('click', () => {
+          Store.state.recentlyViewed = [];
+          Store.save();
+          this.renderRecentlyViewed();
+        });
+        document.getElementById('clearCompareBtn').addEventListener('click', () => {
+          Store.state.compare = [];
+          Store.save();
+          this.renderComparePage();
+        });
+
+        // Newsletter Forms Validation
+        ['homeNewsletterForm', 'footerNewsletterForm'].forEach(formId => {
+          const form = document.getElementById(formId);
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = form.querySelector('input[type="email"]');
+            const email = input.value.trim();
+            if (!email || !email.includes('@')) {
+              Store.toast('Iltimos, to‘g‘ri email manzilini kiriting!', 'fa-circle-exclamation');
+              return;
+            }
+            input.value = '';
+            Store.toast('Tabriklaymiz! Obuna muvaffaqiyatli amalga oshirildi (Kod: BRICK10)');
+          });
+        });
+
+        // Checkout Form Validation & Order Creation
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const form = e.target;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            Store.toast('Iltimos, barcha majburiy maydonlarni to‘ldiring!', 'fa-circle-exclamation');
+            return;
+          }
+          if (Store.state.cart.length === 0) {
+            Store.toast('Savatchangiz bo‘sh!', 'fa-circle-exclamation');
+            return;
+          }
+          const fd = new FormData(form);
+          const totals = Store.getCartTotals();
+          const newOrder = {
+            id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+            date: new Date().toLocaleDateString('uz-UZ'),
+            customer: `${fd.get('firstName')} ${fd.get('lastName')}`,
+            phone: fd.get('phone'),
+            address: `${fd.get('city')}, ${fd.get('address')}`,
+            paymentMethod: fd.get('paymentMethod'),
+            items: [...Store.state.cart],
+            total: totals.total,
+            status: 'Tasdiqlangan'
+          };
+          Store.state.orders.unshift(newOrder);
+          Store.state.lastOrder = newOrder;
+          Store.state.cart = [];
+          Store.save();
+          Store.renderCartDrawer();
+          form.reset();
+          this.navigate('order-success');
+          Store.toast('Buyurtmangiz muvaffaqiyatli qabul qilindi!');
+        });
+
+        // Contact Form Validation
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const form = e.target;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          form.reset();
+          Store.toast('Xabaringiz yuborildi! Tez orada operatorlarimiz bog‘lanishadi.');
+        });
+      },
+
+      closeDrawers() {
+        document.getElementById('mobileDrawer').classList.remove('open');
+        document.getElementById('mobileDrawerBackdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('cartDrawerBackdrop').classList.remove('open');
+      },
+
+      applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const icon = document.querySelector('#themeToggleBtn i');
+        icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      },
+
+      applyLanguage(lang) {
+        const dict = I18N[lang] || I18N.uz;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) el.textContent = dict[key];
+        });
+      },
+
+      navigate(route) {
+        Store.state.route = route;
+        document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+        const targetView = document.getElementById(`view-${route}`) || document.getElementById('view-404');
+        targetView.classList.add('active');
+
+        // Active nav links
+        document.querySelectorAll('.main-nav .nav-link').forEach(link => {
+          link.classList.toggle('active', link.dataset.route === route && !link.dataset.filterTag && !link.dataset.filterBrand && !link.dataset.filterCat);
+        });
+        document.querySelectorAll('.mobile-bottom-nav button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.route === route);
+        });
+
+        this.updateBreadcrumb(route);
+        this.refreshDynamicView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      updateBreadcrumb(route) {
+        const bar = document.getElementById('breadcrumbBar');
+        const nav = document.getElementById('breadcrumbNav');
+        if (route === 'home') {
+          bar.style.display = 'none';
+          return;
+        }
+        bar.style.display = 'block';
+        const titles = {
+          shop: 'Shop Catalog',
+          product: 'Product Details',
+          cart: 'Shopping Cart',
+          checkout: 'Checkout',
+          'order-success': 'Order Success',
+          wishlist: 'My Wishlist',
+          compare: 'Product Comparison',
+          account: 'My Account',
+          about: 'About Us',
+          contact: 'Contact Us',
+          faq: 'FAQ'
+        };
+        nav.innerHTML = `
+          <button onclick="App.navigate('home')">Home</button>
+          <span>/</span>
+          <strong>${titles[route] || '404'}</strong>
+        `;
+      },
+
+      refreshDynamicView() {
+        const r = Store.state.route;
+        if (r === 'home') this.renderHomeSections();
+        else if (r === 'shop') this.renderShopCatalog();
+        else if (r === 'product') this.renderProductDetails(Store.state.productId);
+        else if (r === 'cart') this.renderCartPage();
+        else if (r === 'checkout') this.renderCheckoutSummary();
+        else if (r === 'order-success') this.renderOrderSuccess();
+        else if (r === 'wishlist') this.renderWishlistPage();
+        else if (r === 'compare') this.renderComparePage();
+        else if (r === 'account') this.renderAccountPage();
+      },
+
+      populateHeaderDropdown() {
+        const dd = document.getElementById('headerCategoriesDropdown');
+        dd.innerHTML = CATEGORIES_META.map(c => {
+          const count = PRODUCTS.filter(p => p.category === c.name).length;
+          return `
+            <a href="#shop" class="dropdown-item" data-route="shop" data-filter-cat="${c.name}">
+              <span>${c.name}</span>
+              <span style="font-size:11px; opacity:0.7;">${count}</span>
+            </a>
+          `;
+        }).join('');
+      },
+
+      renderHomeSections() {
+        // Featured Categories
+        document.getElementById('homeCategoriesGrid').innerHTML = CATEGORIES_META.map(c => {
+          const count = PRODUCTS.filter(p => p.category === c.name).length;
+          return `
+            <div class="category-card" data-route="shop" data-filter-cat="${c.name}">
+              <img src="${c.img}" alt="${c.name}" loading="lazy" />
+              <div>
+                <h3>${c.name}</h3>
+                <span>${count} ta to‘plam</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Best Sellers
+        const best = PRODUCTS.filter(p => p.tags.includes('bestseller')).slice(0, 4);
+        document.getElementById('homeBestSellersGrid').innerHTML = best.map(createProductCardHTML).join('');
+
+        // Special Offers
+        const sales = PRODUCTS.filter(p => p.oldPrice !== null).slice(0, 4);
+        document.getElementById('homeSpecialOffersGrid').innerHTML = sales.map(createProductCardHTML).join('');
+
+        // New Arrivals
+        const news = PRODUCTS.filter(p => p.tags.includes('new')).slice(0, 4);
+        document.getElementById('homeNewArrivalsGrid').innerHTML = news.map(createProductCardHTML).join('');
+
+        // Popular Collections
+        const cols = [
+          { title: 'Ultimate Collector Series', sub: 'Kattalar va kolleksionerlar uchun murakkab modellar', cat: 'LEGO Star Wars', img: 'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=700&q=80' },
+          { title: 'Supercars & Engineering', sub: 'Haqiqiy mexanizmlarga ega LEGO Technic avtomobillari', cat: 'LEGO Technic', img: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=700&q=80' },
+          { title: 'STEM & Smart Kids', sub: 'Mantiqiy fikrlash va ijodkorlikni rivojlantiruvchi o‘yinlar', cat: 'Educational Toys', img: 'https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=700&q=80' }
+        ];
+        document.getElementById('homeCollectionsGrid').innerHTML = cols.map(c => `
+          <div class="collection-banner-card" data-route="shop" data-filter-cat="${c.cat}">
+            <img src="${c.img}" alt="${c.title}" loading="lazy" />
+            <div class="collection-overlay">
+              <span class="badge-pill yellow" style="width:fit-content; margin-bottom:8px;">KOLLEKSIYA</span>
+              <h3 style="font-size:21px;">${c.title}</h3>
+              <p style="font-size:13px; opacity:0.85;">${c.sub}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Recommended For You
+        const recs = PRODUCTS.slice(4, 8);
+        document.getElementById('homeRecommendedGrid').innerHTML = recs.map(createProductCardHTML).join('');
+
+        // Recently Viewed
+        this.renderRecentlyViewed();
+
+        // Customer Reviews
+        const reviews = [
+          { name: 'Dilshod Toshmatov', role: 'Toshkent', text: 'O‘g‘lim uchun LEGO Technic Ford GT buyurtma qildim. 100% original ekan, qutisi juda sifatli va 4 soatda yetkazib berishdi!', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
+          { name: 'Madina Karimova', role: 'Samarqand', text: 'Qizimga LEGO Friends Botanical Garden oldik. Detallari juda chiroyli, birga yig‘ib mazza qildik. Rahmat BRICKLAND!', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
+          { name: 'Azizbek Umarov', role: 'Buxoro', text: 'Star Wars X-Wing to‘plamini anchadan beri qidirayotgan edim. Eng yaxshi narx va ishonchli servis shu yerda ekan.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' }
+        ];
+        document.getElementById('homeReviewsGrid').innerHTML = reviews.map(r => `
+          <div class="review-card">
+            <div class="review-header">
+              <img src="${r.avatar}" alt="${r.name}" />
+              <div>
+                <strong>${r.name}</strong>
+                <div style="font-size:12px; color:var(--text-muted);">${r.role}</div>
+              </div>
+            </div>
+            <div style="color:#F59E0B; font-size:13px; margin-bottom:8px;">★★★★★</div>
+            <p style="font-size:13.5px; color:var(--text-muted);">"${r.text}"</p>
+          </div>
+        `).join('');
+
+        // Blog Section
+        const blogs = [
+          { title: 'LEGO yig‘ish bolalar miya rivojlanishiga qanday ta’sir qiladi?', tag: 'PEDAGOGIKA', desc: 'Mayda motorika, fazoviy tasavvur va muammolarni hal qilish ko‘nikmalari haqida ilmiy faktlar.', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80' },
+          { title: '2026-yilning eng kutilgan Top 5 LEGO Technic modellari', tag: 'YANGILIKLAR', desc: 'Yangi superkarlar va masofadan boshqariladigan muhandislik to‘plamlari sharhi.', img: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80' },
+          { title: 'LEGO detallarini to‘g‘ri saqlash va tozalash bo‘yicha 7 maslahat', tag: 'MASLAHATLAR', desc: 'Konstruktor qismlari uzoq yillar yangidek saqlanishi uchun oddiy va samarali usullar.', img: 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80' }
+        ];
+        document.getElementById('homeBlogGrid').innerHTML = blogs.map(b => `
+          <article class="blog-card">
+            <img src="${b.img}" alt="${b.title}" loading="lazy" />
+            <div class="blog-body">
+              <span class="section-tag">${b.tag}</span>
+              <h3>${b.title}</h3>
+              <p>${b.desc}</p>
+            </div>
+          </article>
+        `).join('');
+
+        // Instagram Gallery
+        const instaImgs = [
+          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=400&q=80'
+        ];
+        document.getElementById('homeInstaGrid').innerHTML = instaImgs.map(src => `
+          <div class="insta-item" data-route="shop">
+            <img src="${src}" alt="Instagram LEGO" loading="lazy" />
+            <div class="insta-hover"><i class="fa-brands fa-instagram"></i></div>
+          </div>
+        `).join('');
+      },
+
+      renderRecentlyViewed() {
+        const sec = document.getElementById('homeRecentlyViewedSection');
+        const grid = document.getElementById('homeRecentlyViewedGrid');
+        if (Store.state.recentlyViewed.length === 0) {
+          sec.style.display = 'none';
+          return;
+        }
+        sec.style.display = 'block';
+        const items = Store.state.recentlyViewed.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+        grid.innerHTML = items.map(createProductCardHTML).join('');
+      },
+
+      // SHOP FILTERS & SORTING
+      initShopFiltersUI() {
+        const catBox = document.getElementById('filterCategoryList');
+        catBox.innerHTML = CATEGORIES_META.map(c => `
+          <label class="custom-checkbox">
+            <input type="checkbox" value="${c.name}" class="cat-filter-cb" />
+            <span>${c.name}</span>
+          </label>
+        `).join('');
+        catBox.addEventListener('change', () => {
+          Store.state.filters.categories = Array.from(catBox.querySelectorAll('input:checked')).map(i => i.value);
+          this.renderShopCatalog();
+        });
+
+        const brands = [...new Set(PRODUCTS.map(p => p.brand))];
+        const brandBox = document.getElementById('filterBrandList');
+        brandBox.innerHTML = brands.map(b => `
+          <label class="custom-checkbox">
+            <input type="checkbox" value="${b}" class="brand-filter-cb" />
+            <span>${b}</span>
+          </label>
+        `).join('');
+        brandBox.addEventListener('change', () => {
+          Store.state.filters.brands = Array.from(brandBox.querySelectorAll('input:checked')).map(i => i.value);
+          this.renderShopCatalog();
+        });
+
+        const ages = ['all', '2+', '4+', '6+', '7+', '8+', '9+', '12+', '14+', '18+'];
+        const ageBox = document.getElementById('filterAgeList');
+        ageBox.innerHTML = ages.map(a => `
+          <button type="button" class="age-chip ${a === 'all' ? 'active' : ''}" data-age="${a}">
+            ${a === 'all' ? 'Barchasi' : a}
+          </button>
+        `).join('');
+        ageBox.addEventListener('click', (e) => {
+          const btn = e.target.closest('.age-chip');
+          if (!btn) return;
+          Store.state.filters.age = btn.dataset.age;
+          ageBox.querySelectorAll('.age-chip').forEach(b => b.classList.toggle('active', b === btn));
+          this.renderShopCatalog();
+        });
+      },
+
+      syncFilterInputs() {
+        const f = Store.state.filters;
+        document.getElementById('shopSearchInput').value = f.search;
+        document.getElementById('filterMaxPrice').value = f.maxPrice;
+        document.getElementById('priceRangeValLabel').textContent = Store.formatPrice(f.maxPrice);
+        document.getElementById('filterMinRating').value = f.minRating;
+        document.getElementById('filterDiscountOnly').checked = f.discountOnly;
+        document.getElementById('filterInStockOnly').checked = f.inStockOnly;
+        document.getElementById('shopSortSelect').value = f.sort;
+
+        document.querySelectorAll('.cat-filter-cb').forEach(cb => {
+          cb.checked = f.categories.includes(cb.value);
+        });
+        document.querySelectorAll('.brand-filter-cb').forEach(cb => {
+          cb.checked = f.brands.includes(cb.value);
+        });
+        document.querySelectorAll('.age-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.age === f.age);
+        });
+      },
+
+      resetFilters(rerender = true) {
+        Store.state.filters = {
+          search: '',
+          categories: [],
+          brands: [],
+          age: 'all',
+          maxPrice: 6000000,
+          minRating: 0,
+          discountOnly: false,
+          inStockOnly: false,
+          tag: 'all',
+          sort: 'featured'
+        };
+        this.syncFilterInputs();
+        if (rerender) this.renderShopCatalog();
+      },
+
+      renderShopCatalog() {
+        const f = Store.state.filters;
+        let list = PRODUCTS.filter(p => {
+          if (f.search) {
+            const q = f.search.toLowerCase();
+            if (!p.title.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
+          }
+          if (f.categories.length > 0 && !f.categories.includes(p.category)) return false;
+          if (f.brands.length > 0 && !f.brands.includes(p.brand)) return false;
+          if (f.age !== 'all' && p.age !== f.age) return false;
+          if (p.price > f.maxPrice) return false;
+          if (p.rating < f.minRating) return false;
+          if (f.discountOnly && !p.oldPrice) return false;
+          if (f.inStockOnly && !p.inStock) return false;
+          if (f.tag !== 'all') {
+            if (f.tag === 'sale' && !p.oldPrice) return false;
+            if (f.tag !== 'sale' && !p.tags.includes(f.tag)) return false;
+          }
+          return true;
+        });
+
+        // Sorting
+        if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+        else if (f.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+        else if (f.sort === 'bestselling') list.sort((a, b) => b.reviewsCount - a.reviewsCount);
+        else if (f.sort === 'newest') list.sort((a, b) => (b.tags.includes('new') ? 1 : 0) - (a.tags.includes('new') ? 1 : 0));
+
+        const grid = document.getElementById('shopCatalogGrid');
+        const empty = document.getElementById('shopEmptyState');
+        document.getElementById('shopResultsLabel').textContent = `${list.length} ta mahsulot topildi`;
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.style.display = 'block';
+        } else {
+          empty.style.display = 'none';
+          grid.innerHTML = list.map(createProductCardHTML).join('');
+        }
+      },
+
+      // PRODUCT DETAILS & QUICK VIEW
+      openProduct(productId) {
+        Store.state.productId = productId;
+        Store.addRecentlyViewed(productId);
+        this.navigate('product');
+      },
+
+      renderProductDetails(productId) {
+        const p = PRODUCTS.find(item => item.id === productId) || PRODUCTS[0];
+        const container = document.getElementById('productDetailsContainer');
+        const isWish = Store.state.wishlist.includes(p.id);
+        const related = PRODUCTS.filter(item => item.category === p.category && item.id !== p.id).slice(0, 4);
+
+        container.innerHTML = `
+          <div class="pd-grid">
+            <div class="pd-gallery">
+              <div class="pd-main-img">
+                <img id="pdMainImage" src="${p.image}" alt="${p.title}" />
+              </div>
+              <div class="pd-thumbs">
+                ${(p.gallery || [p.image]).map((img, idx) => `
+                  <div class="pd-thumb ${idx === 0 ? 'active' : ''}" onclick="document.getElementById('pdMainImage').src='${img}'; document.querySelectorAll('.pd-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+                    <img src="${img}" alt="Thumb" />
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <span class="badge-pill blue">${p.category}</span>
+              <h1 style="font-size:clamp(1.7rem, 3vw, 2.3rem); margin:10px 0;">${p.title}</h1>
+              <div style="display:flex; align-items:center; gap:14px; font-size:14px; margin-bottom:14px;">
+                <span style="color:#F59E0B; font-weight:800;">★★★★★ ${p.rating} (${p.reviewsCount} sharh)</span>
+                <span style="color:var(--text-muted);">SKU: <strong>${p.sku}</strong></span>
+                <span style="color:${p.inStock ? 'var(--lego-green)' : 'var(--lego-red)'}; font-weight:700;">
+                  ${p.inStock ? '● Omborda mavjud' : '● Tugagan'}
+                </span>
+              </div>
+
+              <div style="display:flex; align-items:baseline; gap:12px; margin:18px 0;">
+                <span style="font-size:28px; font-weight:800; color:var(--lego-red);">${Store.formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span style="font-size:17px; text-decoration:line-through; color:var(--text-muted);">${Store.formatPrice(p.oldPrice)}</span>` : ''}
+              </div>
+
+              <p style="color:var(--text-muted); font-size:15px; line-height:1.65;">${p.description}</p>
+
+              <div class="pd-specs-pills">
+                <div class="spec-pill"><strong>${p.age}</strong><span>Yosh</span></div>
+                <div class="spec-pill"><strong>${p.pieces}</strong><span>Qismlar soni</span></div>
+                <div class="spec-pill"><strong>${p.brand}</strong><span>Brend</span></div>
+                <div class="spec-pill"><strong>ABS</strong><span>Material</span></div>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px;">
+                <div class="qty-control">
+                  <button type="button" onclick="const s=this.nextElementSibling; s.textContent=Math.max(1, parseInt(s.textContent)-1)">-</button>
+                  <span id="pdQtyValue">1</span>
+                  <button type="button" onclick="const s=this.previousElementSibling; s.textContent=parseInt(s.textContent)+1">+</button>
+                </div>
+                <button class="btn btn-yellow btn-lg" onclick="Store.addToCart('${p.id}', parseInt(document.getElementById('pdQtyValue').textContent))" ${!p.inStock ? 'disabled' : ''}>
+                  <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="Store.addToCart('${p.id}', parseInt(document.getElementById('pdQtyValue').textContent)); App.navigate('checkout');" ${!p.inStock ? 'disabled' : ''}>
+                  Buy Now
+                </button>
+                <button class="btn btn-outline" onclick="Store.toggleWishlist('${p.id}')">
+                  <i class="${isWish ? 'fa-solid' : 'fa-regular'} fa-heart" style="color:var(--lego-red);"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="pd-tabs-box">
+            <div class="pd-tab-headers">
+              <button class="pd-tab-btn active" onclick="App.switchPdTab(this, 'desc')">Description</button>
+              <button class="pd-tab-btn" onclick="App.switchPdTab(this, 'specs')">Specifications</button>
+              <button class="pd-tab-btn" onclick="App.switchPdTab(this, 'revs')">Reviews (${p.reviewsCount})</button>
+            </div>
+            <div id="pdTabBody" style="font-size:14.5px; color:var(--text-muted);">
+              ${p.description} Qutida bosqichma-bosqich rangli yig‘ish qo‘llanmasi hamda LEGO Builder 3D ilovasi uchun QR-kod mavjud.
+            </div>
+          </div>
+
+          ${related.length > 0 ? `
+            <div class="section-block">
+              <h2 style="margin-bottom:20px;">O‘xshash mahsulotlar (Related Products)</h2>
+              <div class="products-grid">${related.map(createProductCardHTML).join('')}</div>
+            </div>
+          ` : ''}
+        `;
+      },
+
+      switchPdTab(btn, tab) {
+        const p = PRODUCTS.find(item => item.id === Store.state.productId) || PRODUCTS[0];
+        document.querySelectorAll('.pd-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const body = document.getElementById('pdTabBody');
+        if (tab === 'desc') {
+          body.innerHTML = `${p.description} Qutida bosqichma-bosqich rangli yig‘ish qo‘llanmasi hamda LEGO Builder 3D ilovasi uchun QR-kod mavjud.`;
+        } else if (tab === 'specs') {
+          body.innerHTML = `
+            <ul style="list-style:disc; padding-left:20px; line-height:2;">
+              <li><strong>Artikul (SKU):</strong> ${p.sku}</li>
+              <li><strong>Brend:</strong> ${p.brand} (Original)</li>
+              <li><strong>Kategoriya:</strong> ${p.category}</li>
+              <li><strong>Tavsiya etilgan yosh:</strong> ${p.age}</li>
+              <li><strong>Detallar soni:</strong> ${p.pieces} dona</li>
+              <li><strong>Ishlab chiqaruvchi davlat:</strong> Daniya / Chexiya</li>
+            </ul>
+          `;
+        } else {
+          body.innerHTML = `
+            <div style="space-y:12px;">
+              <p><strong>Jahongir N.</strong> ★★★★★ — Juda sifatli to‘plam, barcha detallari to‘liq chiqdi.</p>
+              <p style="margin-top:10px;"><strong>Nilufar S.</strong> ★★★★★ — Sovg‘a uchun oldik, bolalar juda xursand bo‘lishdi!</p>
+            </div>
+          `;
+        }
+      },
+
+      openQuickView(productId) {
+        const p = PRODUCTS.find(item => item.id === productId);
+        if (!p) return;
+        const modal = document.getElementById('quickViewModal');
+        document.getElementById('quickViewContent').innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px; align-items:center;">
+            <img src="${p.image}" alt="${p.title}" style="width:100%; border-radius:16px; object-fit:cover;" />
+            <div>
+              <span class="badge-pill blue">${p.category}</span>
+              <h2 style="font-size:22px; margin:10px 0;">${p.title}</h2>
+              <div style="color:#F59E0B; font-weight:700; font-size:13.5px;">★★★★★ ${p.rating} (${p.reviewsCount}) • ${p.pieces} pcs</div>
+              <div style="font-size:24px; font-weight:800; color:var(--lego-red); margin:12px 0;">${Store.formatPrice(p.price)}</div>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:18px;">${p.description}</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="Store.addToCart('${p.id}'); document.getElementById('quickViewModal').classList.remove('open');">
+                  <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                </button>
+                <button class="btn btn-outline" onclick="document.getElementById('quickViewModal').classList.remove('open'); App.openProduct('${p.id}');">
+                  Batafsil ko‘rish
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        modal.classList.add('open');
+      },
+
+      // FULL CART PAGE
+      renderCartPage() {
+        const container = document.getElementById('cartPageContent');
+        if (Store.state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state-box">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <h3>Savatchangiz hozircha bo‘sh</h3>
+              <p>Katalogdan o‘zingizga yoqqan LEGO konstruktorlari va o‘yinchoqlarni tanlang.</p>
+              <button class="btn btn-primary" data-route="shop">Xaridni boshlash</button>
+            </div>
+          `;
+          return;
+        }
+
+        const totals = Store.getCartTotals();
+        container.innerHTML = `
+          <div class="cart-layout-grid">
+            <div class="cart-items-panel">
+              ${Store.state.cart.map(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                if (!p) return '';
+                return `
+                  <div class="cart-item-row">
+                    <div class="cart-item-left">
+                      <img src="${p.image}" alt="${p.title}" />
+                      <div>
+                        <h4 style="cursor:pointer;" onclick="App.openProduct('${p.id}')">${p.title}</h4>
+                        <span style="font-size:12.5px; color:var(--text-muted);">${p.category} • SKU: ${p.sku}</span>
+                        <div style="font-weight:800; color:var(--lego-blue); margin-top:4px;">${Store.formatPrice(p.price)}</div>
+                      </div>
+                    </div>
+                    <div class="qty-control">
+                      <button onclick="Store.updateCartQty('${p.id}', -1)">-</button>
+                      <span>${item.qty}</span>
+                      <button onclick="Store.updateCartQty('${p.id}', 1)">+</button>
+                    </div>
+                    <div style="font-weight:800; min-width:110px; text-align:right;">
+                      ${Store.formatPrice(p.price * item.qty)}
+                    </div>
+                    <button onclick="Store.removeFromCart('${p.id}')" style="background:none; border:none; color:var(--lego-red); cursor:pointer; font-size:16px;">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <aside class="cart-summary-panel">
+              <h3>Buyurtma xulosasi</h3>
+              <div style="display:flex; gap:8px; margin:16px 0;">
+                <input type="text" id="cartPromoInput" class="form-input" value="${Store.state.promoCode}" placeholder="Promokod (masalan: BRICK10)" />
+                <button class="btn btn-secondary btn-sm" onclick="Store.state.promoCode=document.getElementById('cartPromoInput').value.trim(); Store.save(); App.renderCartPage(); Store.toast(Store.state.promoCode.toUpperCase()==='BRICK10' ? '10% chegirma qo‘llandi!' : 'Promokod yangilandi');">Qo‘llash</button>
+              </div>
+              <div class="summary-line"><span>Subtotal:</span><strong>${Store.formatPrice(totals.subtotal)}</strong></div>
+              <div class="summary-line"><span>Chegirma:</span><strong style="color:var(--lego-green);">-${Store.formatPrice(totals.discount)}</strong></div>
+              <div class="summary-line"><span>Yetkazib berish:</span><strong>${totals.delivery === 0 ? 'BEPUL' : Store.formatPrice(totals.delivery)}</strong></div>
+              <div class="summary-total"><span>Jami to‘lov:</span><span style="color:var(--lego-red);">${Store.formatPrice(totals.total)}</span></div>
+              <button class="btn btn-primary btn-lg btn-block" data-route="checkout">
+                Rasmiylashtirish (Checkout) <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </aside>
+          </div>
+        `;
+      },
+
+      renderCheckoutSummary() {
+        const box = document.getElementById('checkoutOrderSummary');
+        const totals = Store.getCartTotals();
+        box.innerHTML = `
+          <h3>Sizning buyurtmangiz</h3>
+          <div style="margin:14px 0; max-height:260px; overflow-y:auto;">
+            ${Store.state.cart.map(item => {
+              const p = PRODUCTS.find(prod => prod.id === item.id);
+              if (!p) return '';
+              return `
+                <div style="display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13.5px;">
+                  <span>${p.title} <strong>×${item.qty}</strong></span>
+                  <strong>${Store.formatPrice(p.price * item.qty)}</strong>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="summary-line"><span>Subtotal:</span><strong>${Store.formatPrice(totals.subtotal)}</strong></div>
+          <div class="summary-line"><span>Chegirma:</span><strong style="color:var(--lego-green);">-${Store.formatPrice(totals.discount)}</strong></div>
+          <div class="summary-line"><span>Yetkazib berish:</span><strong>${totals.delivery === 0 ? 'BEPUL' : Store.formatPrice(totals.delivery)}</strong></div>
+          <div class="summary-total"><span>Jami:</span><span style="color:var(--lego-red);">${Store.formatPrice(totals.total)}</span></div>
+        `;
+      },
+
+      renderOrderSuccess() {
+        const ord = Store.state.lastOrder || Store.state.orders[0];
+        const box = document.getElementById('orderSuccessDetails');
+        if (!ord) {
+          this.navigate('home');
+          return;
+        }
+        box.innerHTML = `
+          <div style="width:68px; height:68px; border-radius:50%; background:rgba(0,133,43,0.14); color:var(--lego-green); display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 16px;">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <span class="badge-pill yellow">BUYURTMA TASDIQLANDI</span>
+          <h1 style="margin:12px 0 8px;">Xaridingiz uchun rahmat!</h1>
+          <p style="color:var(--text-muted);">Buyurtma raqami: <strong>${ord.id}</strong> • To‘lov: <strong>${ord.paymentMethod}</strong></p>
+          <p style="margin:12px 0 24px; font-weight:700;">Jami summa: ${Store.formatPrice(ord.total)}</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" data-route="account">Buyurtmalarimni ko‘rish</button>
+            <button class="btn btn-outline" data-route="home">Bosh sahifaga qaytish</button>
+          </div>
+        `;
+      },
+
+      // WISHLIST PAGE
+      renderWishlistPage() {
+        const grid = document.getElementById('wishlistPageGrid');
+        const empty = document.getElementById('wishlistEmptyState');
+        const items = Store.state.wishlist.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+        if (items.length === 0) {
+          grid.innerHTML = '';
+          empty.style.display = 'block';
+        } else {
+          empty.style.display = 'none';
+          grid.innerHTML = items.map(createProductCardHTML).join('');
+        }
+      },
+
+      // COMPARE PAGE
+      renderComparePage() {
+        const box = document.getElementById('compareTableContainer');
+        const items = Store.state.compare.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+        if (items.length === 0) {
+          box.innerHTML = `
+            <div class="empty-state-box">
+              <i class="fa-solid fa-code-compare"></i>
+              <h3>Solishtirish ro‘yxati bo‘sh</h3>
+              <p>Mahsulot kartochkalaridagi solishtirish tugmasini bosib 4 tagacha to‘plamni taqqoslang.</p>
+              <button class="btn btn-primary" data-route="shop">Katalogga o‘tish</button>
+            </div>
+          `;
+          return;
+        }
+        box.innerHTML = `
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <tr>
+                <th>Mahsulot</th>
+                ${items.map(p => `
+                  <td>
+                    <img src="${p.image}" alt="${p.title}" style="width:110px; height:110px; border-radius:12px; object-fit:cover; margin-bottom:8px;" />
+                    <strong style="display:block;">${p.title}</strong>
+                  </td>
+                `).join('')}
+              </tr>
+              <tr><th>Narxi</th>${items.map(p => `<td><strong style="color:var(--lego-red);">${Store.formatPrice(p.price)}</strong></td>`).join('')}</tr>
+              <tr><th>Kategoriya</th>${items.map(p => `<td>${p.category}</td>`).join('')}</tr>
+              <tr><th>Qismlar soni</th>${items.map(p => `<td>${p.pieces} dona</td>`).join('')}</tr>
+              <tr><th>Yosh chegarasi</th>${items.map(p => `<td>${p.age}</td>`).join('')}</tr>
+              <tr><th>Reyting</th>${items.map(p => `<td>★ ${p.rating} (${p.reviewsCount})</td>`).join('')}</tr>
+              <tr>
+                <th>Amallar</th>
+                ${items.map(p => `
+                  <td>
+                    <button class="btn btn-sm btn-yellow" onclick="Store.addToCart('${p.id}')">Add to Cart</button>
+                    <button class="btn btn-sm btn-outline mt-8" onclick="Store.toggleCompare('${p.id}')">O‘chirish</button>
+                  </td>
+                `).join('')}
+              </tr>
+            </table>
+          </div>
+        `;
+      },
+
+      // USER ACCOUNT PAGE
+      renderAccountPage() {
+        const box = document.getElementById('accountPageContainer');
+        if (!Store.state.user) {
+          box.innerHTML = `
+            <div style="max-width:480px; margin:32px auto; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow-md);">
+              <h2 style="text-align:center; margin-bottom:6px;">BRICKLAND Account</h2>
+              <p style="text-align:center; font-size:13.5px; color:var(--text-muted); margin-bottom:20px;">Buyurtmalar tarixi va shaxsiy profilga kirish (Demo)</p>
+              <form id="demoAuthForm">
+                <div class="form-field">
+                  <label>Ism va familiya *</label>
+                  <input type="text" name="name" required placeholder="Alisher Valiyev" />
+                </div>
+                <div class="form-field">
+                  <label>Email *</label>
+                  <input type="email" name="email" required placeholder="alisher@mail.uz" />
+                </div>
+                <div class="form-field">
+                  <label>Parol *</label>
+                  <input type="password" name="password" required placeholder="••••••••" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Kirish / Ro‘yxatdan o‘tish</button>
+              </form>
+            </div>
+          `;
+          document.getElementById('demoAuthForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            Store.state.user = { name: fd.get('name'), email: fd.get('email') };
+            Store.save();
+            Store.toast('Xush kelibsiz, ' + Store.state.user.name + '!');
+            this.renderAccountPage();
+          });
+          return;
+        }
+
+        const u = Store.state.user;
+        box.innerHTML = `
+          <div class="page-title-bar">
+            <h1>Salom, ${u.name}!</h1>
+            <button class="btn btn-sm btn-outline" onclick="Store.state.user=null; Store.save(); App.renderAccountPage();">Chiqish (Logout)</button>
+          </div>
+          <div class="cart-layout-grid">
+            <div class="cart-items-panel">
+              <h3>Buyurtmalar tarixi (${Store.state.orders.length})</h3>
+              ${Store.state.orders.length === 0 ? '<p style="color:var(--text-muted); margin-top:12px;">Hozircha buyurtmalar mavjud emas.</p>' : Store.state.orders.map(o => `
+                <div style="padding:14px 0; border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                  <div>
+                    <strong>${o.id}</strong> • <span style="font-size:13px; color:var(--text-muted);">${o.date}</span>
+                    <div style="font-size:13px;">${o.address} (${o.paymentMethod})</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge-pill">${o.status}</span>
+                    <div style="font-weight:800; margin-top:4px;">${Store.formatPrice(o.total)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="cart-summary-panel">
+              <h3>Profil ma'lumotlari</h3>
+              <p style="margin-top:12px;"><strong>Ism:</strong> ${u.name}</p>
+              <p style="margin-top:6px;"><strong>Email:</strong> ${u.email}</p>
+              <p style="margin-top:6px;"><strong>Sevimlilar:</strong> ${Store.state.wishlist.length} ta mahsulot</p>
+              <button class="btn btn-primary btn-block mt-24" data-route="wishlist">My Wishlist</button>
+            </div>
+          </div>
+        `;
+      },
+
+      // FAQ ACCORDION
+      renderFAQ() {
+        const faqs = [
+          { q: 'Buyurtma qanday beriladi?', a: 'O‘zingizga yoqqan mahsulotlarni savatchaga qo‘shing, "Checkout" tugmasini bosing va yetkazib berish manzilingizni kiriting. Operatorimiz 15 daqiqa ichida buyurtmani tasdiqlaydi.' },
+          { q: 'Yetkazib berish qancha vaqt oladi?', a: 'Toshkent shahri bo‘ylab 24 soat ichida (ko‘pincha 2-4 soatda), O‘zbekistonning barcha viloyatlariga 2-3 ish kuni ichida yetkazib beramiz.' },
+          { q: 'Barcha LEGO mahsulotlari originalmi?', a: 'Ha, BRICKLAND do‘konidagi barcha LEGO to‘plamlari 100% original va rasmiy sertifikatga ega.' },
+          { q: 'To‘lov qanday amalga oshiriladi?', a: 'Buyurtma yetkazib berilganda naqd pul, bank kartasi (Uzcard, Humo, Visa) yoki onlayn to‘lov tizimlari orqali to‘lashingiz mumkin.' },
+          { q: 'Mahsulotni qaytarish yoki almashtirish mumkinmi?', a: 'Ha, qadoq ochilmagan va zavod plombasi buzilmagan holatda 14 kun ichida mahsulotni qaytarishingiz yoki boshqasiga almashtirishingiz mumkin.' }
+        ];
+        document.getElementById('faqAccordionList').innerHTML = faqs.map((f, i) => `
+          <div class="accordion-item ${i === 0 ? 'open' : ''}">
+            <button class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>${f.q}</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-body">${f.a}</div>
+          </div>
+        `).join('');
+      },
+
+      // TIMERS & COUNTERS
+      startCountdowns() {
+        let totalSecs = 2 * 86400 + 14 * 3600 + 38 * 60 + 45;
+        setInterval(() => {
+          if (totalSecs <= 0) return;
+          totalSecs--;
+          const d = Math.floor(totalSecs / 86400);
+          const h = Math.floor((totalSecs % 86400) / 3600);
+          const m = Math.floor((totalSecs % 3600) / 60);
+          const s = totalSecs % 60;
+          const pad = n => (n < 10 ? '0' + n : n);
+
+          document.getElementById('cdHours').textContent = pad(h);
+          document.getElementById('cdMins').textContent = pad(m);
+          document.getElementById('cdSecs').textContent = pad(s);
+
+          document.getElementById('offerDays').textContent = pad(d);
+          document.getElementById('offerHours').textContent = pad(h);
+          document.getElementById('offerMins').textContent = pad(m);
+          document.getElementById('offerSecs').textContent = pad(s);
+        }, 1000);
+      },
+
+      animateCounters() {
+        document.querySelectorAll('.counter-num').forEach(el => {
+          const target = parseInt(el.dataset.target, 10);
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 50));
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              el.textContent = target.toLocaleString('ru-RU');
+              clearInterval(timer);
+            } else {
+              el.textContent = current.toLocaleString('ru-RU');
+            }
+          }, 25);
+        });
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
